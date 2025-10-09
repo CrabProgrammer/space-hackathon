@@ -470,6 +470,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 736766687038202218, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 736766687038202218, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1958f941ad82af440b7aa7a00264f69a, type: 3}
+    - target: {fileID: 1599268156940238660, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1599268156940238660, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1958f941ad82af440b7aa7a00264f69a, type: 3}
     - target: {fileID: 2922556225206236944, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -550,10 +566,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3321545660430483713, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3321545660430483713, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1958f941ad82af440b7aa7a00264f69a, type: 3}
     - target: {fileID: 5776544360140861531, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
       propertyPath: m_Name
       value: main_menu
       objectReference: {fileID: 0}
+    - target: {fileID: 6738866518880005470, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ed5f731dee062b64483be9feb249ed15, type: 3}
+    - target: {fileID: 6847092029988646844, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6847092029988646844, guid: d04c9f709bda4b341b8be1866a17fc86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1958f941ad82af440b7aa7a00264f69a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
