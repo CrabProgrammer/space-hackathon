@@ -1,0 +1,1018 @@
+From 8348a9288190d17bad235521f6f6e2d2f2a0fdf1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=D0=9F=D0=B0=D0=B2=D0=B5=D0=BB=20=D0=A2=D0=BA=D0=B0=D1=87?=
+ =?UTF-8?q?=D0=B5=D0=BD=D0=BA=D0=BE?= <paveltkachenko02936@gmail.com>
+Date: Thu, 9 Oct 2025 15:20:24 +0300
+Subject: [PATCH] =?UTF-8?q?=D0=B4=D0=BE=D0=B1=D0=B0=D0=B2=D0=B8=D0=BB=20?=
+ =?UTF-8?q?=D0=B3=D0=B5=D0=BD=D0=B5=D1=80=D0=B0=D1=82=D0=BE=D1=80=20=D0=BF?=
+ =?UTF-8?q?=D1=80=D0=B5=D0=BF=D1=8F=D1=82=D1=81=D1=82=D0=B2=D0=B8=D0=B9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ Assets/Prefabs/Obstacle_Large.prefab        | 128 ++++++++++++++++++++
+ Assets/Prefabs/Obstacle_Large.prefab.meta   |   7 ++
+ Assets/Prefabs/Obstacle_Medium.prefab       | 128 ++++++++++++++++++++
+ Assets/Prefabs/Obstacle_Medium.prefab.meta  |   7 ++
+ Assets/Prefabs/Obstacle_Small.prefab        | 128 ++++++++++++++++++++
+ Assets/Prefabs/Obstacle_Small.prefab.meta   |   7 ++
+ Assets/Prefabs/Obstacle_XLarge.prefab       | 128 ++++++++++++++++++++
+ Assets/Prefabs/Obstacle_XLarge.prefab.meta  |   7 ++
+ Assets/Prefabs/Obstacle_XXLarge.prefab      | 128 ++++++++++++++++++++
+ Assets/Prefabs/Obstacle_XXLarge.prefab.meta |   7 ++
+ Assets/Scenes/GameScene.unity               |  62 ++++++++++
+ Assets/Scripts/Obstacle.cs                  |  21 ++++
+ Assets/Scripts/Obstacle.cs.meta             |   2 +
+ Assets/Scripts/ObstacleSpawner.cs           | 109 +++++++++++++++++
+ Assets/Scripts/ObstacleSpawner.cs.meta      |   2 +
+ 15 files changed, 871 insertions(+)
+ create mode 100644 Assets/Prefabs/Obstacle_Large.prefab
+ create mode 100644 Assets/Prefabs/Obstacle_Large.prefab.meta
+ create mode 100644 Assets/Prefabs/Obstacle_Medium.prefab
+ create mode 100644 Assets/Prefabs/Obstacle_Medium.prefab.meta
+ create mode 100644 Assets/Prefabs/Obstacle_Small.prefab
+ create mode 100644 Assets/Prefabs/Obstacle_Small.prefab.meta
+ create mode 100644 Assets/Prefabs/Obstacle_XLarge.prefab
+ create mode 100644 Assets/Prefabs/Obstacle_XLarge.prefab.meta
+ create mode 100644 Assets/Prefabs/Obstacle_XXLarge.prefab
+ create mode 100644 Assets/Prefabs/Obstacle_XXLarge.prefab.meta
+ create mode 100644 Assets/Scripts/Obstacle.cs
+ create mode 100644 Assets/Scripts/Obstacle.cs.meta
+ create mode 100644 Assets/Scripts/ObstacleSpawner.cs
+ create mode 100644 Assets/Scripts/ObstacleSpawner.cs.meta
+
+diff --git a/Assets/Prefabs/Obstacle_Large.prefab b/Assets/Prefabs/Obstacle_Large.prefab
+new file mode 100644
+index 0000000..6aac742
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Large.prefab
+@@ -0,0 +1,128 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!1 &3000000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 3000000001}
++  - component: {fileID: 3000000002}
++  - component: {fileID: 3000000003}
++  - component: {fileID: 3000000004}
++  - component: {fileID: 3000000005}
++  m_Layer: 0
++  m_Name: Obstacle_Large
++  m_TagString: Obstacle
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &3000000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3000000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 3, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!33 &3000000002
++MeshFilter:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3000000000}
++  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &3000000003
++MeshRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3000000000}
++  m_Enabled: 1
++  m_CastShadows: 1
++  m_ReceiveShadows: 1
++  m_DynamicOccludee: 1
++  m_StaticShadowCaster: 0
++  m_MotionVectors: 1
++  m_LightProbeUsage: 1
++  m_ReflectionProbeUsage: 1
++  m_RayTracingMode: 2
++  m_RayTraceProcedural: 0
++  m_RayTracingAccelStructBuildFlagsOverride: 0
++  m_RayTracingAccelStructBuildFlags: 1
++  m_SmallMeshCulling: 1
++  m_ForceMeshLod: -1
++  m_MeshLodSelectionBias: 0
++  m_RenderingLayerMask: 1
++  m_RendererPriority: 0
++  m_Materials:
++  - {fileID: 2100000, guid: 4368efd146e86114da8fea43c140e4a7, type: 2}
++  m_StaticBatchInfo:
++    firstSubMesh: 0
++    subMeshCount: 0
++  m_StaticBatchRoot: {fileID: 0}
++  m_ProbeAnchor: {fileID: 0}
++  m_LightProbeVolumeOverride: {fileID: 0}
++  m_ScaleInLightmap: 1
++  m_ReceiveGI: 1
++  m_PreserveUVs: 0
++  m_IgnoreNormalsForChartDetection: 0
++  m_ImportantGI: 0
++  m_StitchLightmapSeams: 1
++  m_SelectedEditorRenderState: 3
++  m_MinimumChartSize: 4
++  m_AutoUVMaxDistance: 0.5
++  m_AutoUVMaxAngle: 89
++  m_LightmapParameters: {fileID: 0}
++  m_GlobalIlluminationMeshLod: 0
++  m_SortingLayerID: 0
++  m_SortingLayer: 0
++  m_SortingOrder: 0
++  m_AdditionalVertexStreams: {fileID: 0}
++--- !u!65 &3000000004
++BoxCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3000000000}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 3
++  m_Size: {x: 1, y: 1, z: 1}
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &3000000005
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3000000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 0, type: 3}
++  m_Name:
++  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
++  moveSpeed: 2
++  moveHorizontally: 1
+diff --git a/Assets/Prefabs/Obstacle_Large.prefab.meta b/Assets/Prefabs/Obstacle_Large.prefab.meta
+new file mode 100644
+index 0000000..dfff763
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Large.prefab.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 252f50098d2fadf418b599db657fc4ae
++PrefabImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Prefabs/Obstacle_Medium.prefab b/Assets/Prefabs/Obstacle_Medium.prefab
+new file mode 100644
+index 0000000..8624c5d
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Medium.prefab
+@@ -0,0 +1,128 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!1 &2000000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 2000000001}
++  - component: {fileID: 2000000002}
++  - component: {fileID: 2000000003}
++  - component: {fileID: 2000000004}
++  - component: {fileID: 2000000005}
++  m_Layer: 0
++  m_Name: Obstacle_Medium
++  m_TagString: Obstacle
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &2000000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2000000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 2, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!33 &2000000002
++MeshFilter:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2000000000}
++  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &2000000003
++MeshRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2000000000}
++  m_Enabled: 1
++  m_CastShadows: 1
++  m_ReceiveShadows: 1
++  m_DynamicOccludee: 1
++  m_StaticShadowCaster: 0
++  m_MotionVectors: 1
++  m_LightProbeUsage: 1
++  m_ReflectionProbeUsage: 1
++  m_RayTracingMode: 2
++  m_RayTraceProcedural: 0
++  m_RayTracingAccelStructBuildFlagsOverride: 0
++  m_RayTracingAccelStructBuildFlags: 1
++  m_SmallMeshCulling: 1
++  m_ForceMeshLod: -1
++  m_MeshLodSelectionBias: 0
++  m_RenderingLayerMask: 1
++  m_RendererPriority: 0
++  m_Materials:
++  - {fileID: 2100000, guid: 4368efd146e86114da8fea43c140e4a7, type: 2}
++  m_StaticBatchInfo:
++    firstSubMesh: 0
++    subMeshCount: 0
++  m_StaticBatchRoot: {fileID: 0}
++  m_ProbeAnchor: {fileID: 0}
++  m_LightProbeVolumeOverride: {fileID: 0}
++  m_ScaleInLightmap: 1
++  m_ReceiveGI: 1
++  m_PreserveUVs: 0
++  m_IgnoreNormalsForChartDetection: 0
++  m_ImportantGI: 0
++  m_StitchLightmapSeams: 1
++  m_SelectedEditorRenderState: 3
++  m_MinimumChartSize: 4
++  m_AutoUVMaxDistance: 0.5
++  m_AutoUVMaxAngle: 89
++  m_LightmapParameters: {fileID: 0}
++  m_GlobalIlluminationMeshLod: 0
++  m_SortingLayerID: 0
++  m_SortingLayer: 0
++  m_SortingOrder: 0
++  m_AdditionalVertexStreams: {fileID: 0}
++--- !u!65 &2000000004
++BoxCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2000000000}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 3
++  m_Size: {x: 1, y: 1, z: 1}
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &2000000005
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2000000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 0, type: 3}
++  m_Name:
++  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
++  moveSpeed: 2
++  moveHorizontally: 1
+diff --git a/Assets/Prefabs/Obstacle_Medium.prefab.meta b/Assets/Prefabs/Obstacle_Medium.prefab.meta
+new file mode 100644
+index 0000000..654f4d3
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Medium.prefab.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: fee7bbaee00a13f44a968f8fc15595c6
++PrefabImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Prefabs/Obstacle_Small.prefab b/Assets/Prefabs/Obstacle_Small.prefab
+new file mode 100644
+index 0000000..0f52abb
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Small.prefab
+@@ -0,0 +1,128 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!1 &1000000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 1000000001}
++  - component: {fileID: 1000000002}
++  - component: {fileID: 1000000003}
++  - component: {fileID: 1000000004}
++  - component: {fileID: 1000000005}
++  m_Layer: 0
++  m_Name: Obstacle_Small
++  m_TagString: Obstacle
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &1000000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1000000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!33 &1000000002
++MeshFilter:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1000000000}
++  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &1000000003
++MeshRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1000000000}
++  m_Enabled: 1
++  m_CastShadows: 1
++  m_ReceiveShadows: 1
++  m_DynamicOccludee: 1
++  m_StaticShadowCaster: 0
++  m_MotionVectors: 1
++  m_LightProbeUsage: 1
++  m_ReflectionProbeUsage: 1
++  m_RayTracingMode: 2
++  m_RayTraceProcedural: 0
++  m_RayTracingAccelStructBuildFlagsOverride: 0
++  m_RayTracingAccelStructBuildFlags: 1
++  m_SmallMeshCulling: 1
++  m_ForceMeshLod: -1
++  m_MeshLodSelectionBias: 0
++  m_RenderingLayerMask: 1
++  m_RendererPriority: 0
++  m_Materials:
++  - {fileID: 2100000, guid: 4368efd146e86114da8fea43c140e4a7, type: 2}
++  m_StaticBatchInfo:
++    firstSubMesh: 0
++    subMeshCount: 0
++  m_StaticBatchRoot: {fileID: 0}
++  m_ProbeAnchor: {fileID: 0}
++  m_LightProbeVolumeOverride: {fileID: 0}
++  m_ScaleInLightmap: 1
++  m_ReceiveGI: 1
++  m_PreserveUVs: 0
++  m_IgnoreNormalsForChartDetection: 0
++  m_ImportantGI: 0
++  m_StitchLightmapSeams: 1
++  m_SelectedEditorRenderState: 3
++  m_MinimumChartSize: 4
++  m_AutoUVMaxDistance: 0.5
++  m_AutoUVMaxAngle: 89
++  m_LightmapParameters: {fileID: 0}
++  m_GlobalIlluminationMeshLod: 0
++  m_SortingLayerID: 0
++  m_SortingLayer: 0
++  m_SortingOrder: 0
++  m_AdditionalVertexStreams: {fileID: 0}
++--- !u!65 &1000000004
++BoxCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1000000000}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 3
++  m_Size: {x: 1, y: 1, z: 1}
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &1000000005
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1000000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 0, type: 3}
++  m_Name:
++  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
++  moveSpeed: 2
++  moveHorizontally: 1
+diff --git a/Assets/Prefabs/Obstacle_Small.prefab.meta b/Assets/Prefabs/Obstacle_Small.prefab.meta
+new file mode 100644
+index 0000000..55d267f
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_Small.prefab.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: a4b0d44d3faeaca499eb3bb4366a507a
++PrefabImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Prefabs/Obstacle_XLarge.prefab b/Assets/Prefabs/Obstacle_XLarge.prefab
+new file mode 100644
+index 0000000..61dee59
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_XLarge.prefab
+@@ -0,0 +1,128 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!1 &4000000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 4000000001}
++  - component: {fileID: 4000000002}
++  - component: {fileID: 4000000003}
++  - component: {fileID: 4000000004}
++  - component: {fileID: 4000000005}
++  m_Layer: 0
++  m_Name: Obstacle_XLarge
++  m_TagString: Obstacle
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &4000000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 4000000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 4, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!33 &4000000002
++MeshFilter:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 4000000000}
++  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &4000000003
++MeshRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 4000000000}
++  m_Enabled: 1
++  m_CastShadows: 1
++  m_ReceiveShadows: 1
++  m_DynamicOccludee: 1
++  m_StaticShadowCaster: 0
++  m_MotionVectors: 1
++  m_LightProbeUsage: 1
++  m_ReflectionProbeUsage: 1
++  m_RayTracingMode: 2
++  m_RayTraceProcedural: 0
++  m_RayTracingAccelStructBuildFlagsOverride: 0
++  m_RayTracingAccelStructBuildFlags: 1
++  m_SmallMeshCulling: 1
++  m_ForceMeshLod: -1
++  m_MeshLodSelectionBias: 0
++  m_RenderingLayerMask: 1
++  m_RendererPriority: 0
++  m_Materials:
++  - {fileID: 2100000, guid: 4368efd146e86114da8fea43c140e4a7, type: 2}
++  m_StaticBatchInfo:
++    firstSubMesh: 0
++    subMeshCount: 0
++  m_StaticBatchRoot: {fileID: 0}
++  m_ProbeAnchor: {fileID: 0}
++  m_LightProbeVolumeOverride: {fileID: 0}
++  m_ScaleInLightmap: 1
++  m_ReceiveGI: 1
++  m_PreserveUVs: 0
++  m_IgnoreNormalsForChartDetection: 0
++  m_ImportantGI: 0
++  m_StitchLightmapSeams: 1
++  m_SelectedEditorRenderState: 3
++  m_MinimumChartSize: 4
++  m_AutoUVMaxDistance: 0.5
++  m_AutoUVMaxAngle: 89
++  m_LightmapParameters: {fileID: 0}
++  m_GlobalIlluminationMeshLod: 0
++  m_SortingLayerID: 0
++  m_SortingLayer: 0
++  m_SortingOrder: 0
++  m_AdditionalVertexStreams: {fileID: 0}
++--- !u!65 &4000000004
++BoxCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 4000000000}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 3
++  m_Size: {x: 1, y: 1, z: 1}
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &4000000005
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 4000000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 0, type: 3}
++  m_Name:
++  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
++  moveSpeed: 2
++  moveHorizontally: 1
+diff --git a/Assets/Prefabs/Obstacle_XLarge.prefab.meta b/Assets/Prefabs/Obstacle_XLarge.prefab.meta
+new file mode 100644
+index 0000000..744e1ae
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_XLarge.prefab.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 1509fd73585d1784a92e430de1c1fb1f
++PrefabImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Prefabs/Obstacle_XXLarge.prefab b/Assets/Prefabs/Obstacle_XXLarge.prefab
+new file mode 100644
+index 0000000..656356c
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_XXLarge.prefab
+@@ -0,0 +1,128 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!1 &5000000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 5000000001}
++  - component: {fileID: 5000000002}
++  - component: {fileID: 5000000003}
++  - component: {fileID: 5000000004}
++  - component: {fileID: 5000000005}
++  m_Layer: 0
++  m_Name: Obstacle_XXLarge
++  m_TagString: Obstacle
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &5000000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5000000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 5, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!33 &5000000002
++MeshFilter:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5000000000}
++  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
++--- !u!23 &5000000003
++MeshRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5000000000}
++  m_Enabled: 1
++  m_CastShadows: 1
++  m_ReceiveShadows: 1
++  m_DynamicOccludee: 1
++  m_StaticShadowCaster: 0
++  m_MotionVectors: 1
++  m_LightProbeUsage: 1
++  m_ReflectionProbeUsage: 1
++  m_RayTracingMode: 2
++  m_RayTraceProcedural: 0
++  m_RayTracingAccelStructBuildFlagsOverride: 0
++  m_RayTracingAccelStructBuildFlags: 1
++  m_SmallMeshCulling: 1
++  m_ForceMeshLod: -1
++  m_MeshLodSelectionBias: 0
++  m_RenderingLayerMask: 1
++  m_RendererPriority: 0
++  m_Materials:
++  - {fileID: 2100000, guid: 4368efd146e86114da8fea43c140e4a7, type: 2}
++  m_StaticBatchInfo:
++    firstSubMesh: 0
++    subMeshCount: 0
++  m_StaticBatchRoot: {fileID: 0}
++  m_ProbeAnchor: {fileID: 0}
++  m_LightProbeVolumeOverride: {fileID: 0}
++  m_ScaleInLightmap: 1
++  m_ReceiveGI: 1
++  m_PreserveUVs: 0
++  m_IgnoreNormalsForChartDetection: 0
++  m_ImportantGI: 0
++  m_StitchLightmapSeams: 1
++  m_SelectedEditorRenderState: 3
++  m_MinimumChartSize: 4
++  m_AutoUVMaxDistance: 0.5
++  m_AutoUVMaxAngle: 89
++  m_LightmapParameters: {fileID: 0}
++  m_GlobalIlluminationMeshLod: 0
++  m_SortingLayerID: 0
++  m_SortingLayer: 0
++  m_SortingOrder: 0
++  m_AdditionalVertexStreams: {fileID: 0}
++--- !u!65 &5000000004
++BoxCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5000000000}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 3
++  m_Size: {x: 1, y: 1, z: 1}
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &5000000005
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5000000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 0, type: 3}
++  m_Name:
++  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
++  moveSpeed: 2
++  moveHorizontally: 1
+diff --git a/Assets/Prefabs/Obstacle_XXLarge.prefab.meta b/Assets/Prefabs/Obstacle_XXLarge.prefab.meta
+new file mode 100644
+index 0000000..38e8d52
+--- /dev/null
++++ b/Assets/Prefabs/Obstacle_XXLarge.prefab.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: b4b21dcb73c632e47bca9157541821f6
++PrefabImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Scenes/GameScene.unity b/Assets/Scenes/GameScene.unity
+index 8c387e2..28d2b23 100644
+--- a/Assets/Scenes/GameScene.unity
++++ b/Assets/Scenes/GameScene.unity
+@@ -673,6 +673,67 @@ MonoBehaviour:
+   followSmoothX: 5
+   followPlayerX: 1
+   followPlayerZ: 0
++--- !u!1 &2100000000
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 2100000001}
++  - component: {fileID: 2100000002}
++  m_Layer: 0
++  m_Name: ObstacleSpawner
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &2100000001
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2100000000}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!114 &2100000002
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2100000000}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 93d41fa9734b9794fa3d90a6ac46588f, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
++  obstacleVariants:
++  - prefab: {fileID: 1000000000, guid: a4b0d44d3faeaca499eb3bb4366a507a, type: 3}
++    spawnChance: 0.2
++  - prefab: {fileID: 2000000000, guid: fee7bbaee00a13f44a968f8fc15595c6, type: 3}
++    spawnChance: 0.2
++  - prefab: {fileID: 3000000000, guid: 252f50098d2fadf418b599db657fc4ae, type: 3}
++    spawnChance: 0.2
++  - prefab: {fileID: 4000000000, guid: 1509fd73585d1784a92e430de1c1fb1f, type: 3}
++    spawnChance: 0.2
++  - prefab: {fileID: 5000000000, guid: b4b21dcb73c632e47bca9157541821f6, type: 3}
++    spawnChance: 0.2
++  player: {fileID: 1388327945}
++  mainCamera: {fileID: 1786599972}
++  spawnInterval: 3
++  spawnDistanceAhead: 20
++  spawnOffsetX: 10
++  initialObstacleCount: 5
+ --- !u!1660057539 &9223372036854775807
+ SceneRoots:
+   m_ObjectHideFlags: 0
+@@ -681,3 +742,4 @@ SceneRoots:
+   - {fileID: 1388327945}
+   - {fileID: 1653450352}
+   - {fileID: 1786599973}
++  - {fileID: 2100000001}
+diff --git a/Assets/Scripts/Obstacle.cs b/Assets/Scripts/Obstacle.cs
+new file mode 100644
+index 0000000..2aa4e0f
+--- /dev/null
++++ b/Assets/Scripts/Obstacle.cs
+@@ -0,0 +1,21 @@
++using UnityEngine;
++
++public class Obstacle : MonoBehaviour
++{
++    [SerializeField] private float moveSpeed = 2f;
++
++    private void Update()
++    {
++        // Движение справа налево (перпендикулярно ground по оси X)
++        transform.Translate(Vector3.left * moveSpeed * Time.deltaTime, Space.World);
++    }
++
++    private void OnTriggerEnter(Collider other)
++    {
++        if (other.CompareTag("Player"))
++        {
++            // Здесь можно добавить логику столкновения с игроком
++            Debug.Log("Player hit obstacle!");
++        }
++    }
++}
+diff --git a/Assets/Scripts/Obstacle.cs.meta b/Assets/Scripts/Obstacle.cs.meta
+new file mode 100644
+index 0000000..d59eb5c
+--- /dev/null
++++ b/Assets/Scripts/Obstacle.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 8ffeeed1cca40624f9e7b742ab1d9f3b
+\ No newline at end of file
+diff --git a/Assets/Scripts/ObstacleSpawner.cs b/Assets/Scripts/ObstacleSpawner.cs
+new file mode 100644
+index 0000000..9539cfc
+--- /dev/null
++++ b/Assets/Scripts/ObstacleSpawner.cs
+@@ -0,0 +1,109 @@
++using UnityEngine;
++
++public class ObstacleSpawner : MonoBehaviour
++{
++    [System.Serializable]
++    public class ObstacleVariant
++    {
++        public GameObject prefab;
++        [Range(0f, 1f)] public float spawnChance = 0.33f;
++    }
++
++    [SerializeField] private ObstacleVariant[] obstacleVariants;
++    [SerializeField] private Transform player;
++    [SerializeField] private Camera mainCamera;
++    [SerializeField] private float spawnInterval = 3f;
++    [SerializeField] private float spawnDistanceAhead = 20f; // Расстояние впереди игрока для спавна
++    [SerializeField] private float spawnOffsetX = 15f; // Смещение по X справа от ground для спавна
++    [SerializeField] private int initialObstacleCount = 5; // Количество препятствий при старте
++
++    private float spawnTimer;
++
++    private void Start()
++    {
++        if (mainCamera == null)
++        {
++            mainCamera = Camera.main;
++        }
++
++        // Спавн начальных препятствий в поле видимости
++        for (int i = 0; i < initialObstacleCount; i++)
++        {
++            float zOffset = (i + 1) * (spawnDistanceAhead / initialObstacleCount);
++            SpawnObstacle(zOffset);
++        }
++    }
++
++    private void Update()
++    {
++        spawnTimer += Time.deltaTime;
++
++        if (spawnTimer >= spawnInterval)
++        {
++            SpawnObstacle();
++            spawnTimer = 0f;
++        }
++
++        // Уничтожение препятствий, которые вышли за пределы видимости
++        CleanupObstacles();
++    }
++
++    private void SpawnObstacle(float additionalZOffset = 0f)
++    {
++        if (obstacleVariants == null || obstacleVariants.Length == 0 || player == null)
++            return;
++
++        // Выбираем случайный вариант препятствия
++        ObstacleVariant selectedVariant = GetRandomObstacleVariant();
++
++        if (selectedVariant == null || selectedVariant.prefab == null)
++            return;
++
++        // Позиция спавна: справа за пределами ground, на той же высоте что и игрок
++        Vector3 spawnPosition = new Vector3(
++            spawnOffsetX,
++            player.position.y,
++            player.position.z + spawnDistanceAhead + additionalZOffset
++        );
++
++        Instantiate(selectedVariant.prefab, spawnPosition, Quaternion.identity);
++    }
++
++    private ObstacleVariant GetRandomObstacleVariant()
++    {
++        float totalChance = 0f;
++        foreach (var variant in obstacleVariants)
++        {
++            totalChance += variant.spawnChance;
++        }
++
++        float randomValue = Random.Range(0f, totalChance);
++        float currentChance = 0f;
++
++        foreach (var variant in obstacleVariants)
++        {
++            currentChance += variant.spawnChance;
++            if (randomValue <= currentChance)
++            {
++                return variant;
++            }
++        }
++
++        return obstacleVariants[0];
++    }
++
++    private void CleanupObstacles()
++    {
++        GameObject[] obstacles = GameObject.FindGameObjectsWithTag("Obstacle");
++
++        foreach (GameObject obstacle in obstacles)
++        {
++            // Уничтожаем препятствия, которые остались позади игрока или ушли далеко влево
++            if (obstacle.transform.position.z < player.position.z - 10f ||
++                obstacle.transform.position.x < -spawnOffsetX - 5f)
++            {
++                Destroy(obstacle);
++            }
++        }
++    }
++}
+diff --git a/Assets/Scripts/ObstacleSpawner.cs.meta b/Assets/Scripts/ObstacleSpawner.cs.meta
+new file mode 100644
+index 0000000..1a8a497
+--- /dev/null
++++ b/Assets/Scripts/ObstacleSpawner.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 93d41fa9734b9794fa3d90a6ac46588f
+\ No newline at end of file
+-- 
+2.50.1.windows.1
+
