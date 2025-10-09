@@ -14,6 +14,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 720f; // Скорость поворота (градусов в секунду)
     [SerializeField] private bool rotateBeforeMove = true; // Сначала повернуться, потом двигаться
 
+    [Header("Jump Settings")]
+    [SerializeField] private bool jumpOnMove = true; // Подпрыгивать при движении
+    [SerializeField] private float jumpHeight = 0.3f; // Высота прыжка
+    [SerializeField] private AnimationCurve jumpCurve = AnimationCurve.EaseInOut(0, 0, 1, 1); // Кривая прыжка
+
     [Header("Swipe Settings")]
     [SerializeField] private float minSwipeDistance = 50f; // Минимальное расстояние для распознавания свайпа (в пикселях)
 
@@ -22,10 +27,13 @@ public class PlayerController : MonoBehaviour
 
     private InputAction moveAction;
     private Vector3 targetPosition;
+    private Vector3 startPosition;
     private Quaternion targetRotation;
     private bool isMoving = false;
     private bool isRotating = false;
     private Vector2 lastMoveInput;
+    private float moveProgress = 0f; // Прогресс движения от 0 до 1
+    private float startY; // Начальная высота
 
     // Для обработки свайпов
     private Vector2 startTouchPosition;
@@ -61,7 +69,9 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         targetPosition = transform.position;
+        startPosition = transform.position;
         targetRotation = transform.rotation;
+        startY = transform.position.y;
     }
 
     void Update()
@@ -165,6 +175,10 @@ public class PlayerController : MonoBehaviour
     {
         if (isMoving || isRotating) return;
 
+        // Сохраняем начальную позицию и сбрасываем прогресс
+        startPosition = transform.position;
+        moveProgress = 0f;
+
         // Вычисляем новую целевую позицию
         targetPosition = transform.position + direction * moveDistance;
 
@@ -195,14 +209,39 @@ public class PlayerController : MonoBehaviour
         {
             transform.rotation = targetRotation;
             isRotating = false;
+
+            // Обновляем начальную позицию перед началом движения
+            startPosition = transform.position;
+            moveProgress = 0f;
+
             isMoving = true; // Начинаем движение после завершения поворота
         }
     }
 
     void MoveToTarget()
     {
+        // Вычисляем расстояние для текущего кадра
+        float distance = moveSpeed * Time.deltaTime;
+        float totalDistance = Vector3.Distance(startPosition, targetPosition);
+
+        // Обновляем прогресс движения
+        if (totalDistance > 0)
+        {
+            moveProgress += distance / totalDistance;
+            moveProgress = Mathf.Clamp01(moveProgress);
+        }
+
         // Плавно перемещаем игрока к целевой позиции
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+        Vector3 newPosition = Vector3.Lerp(startPosition, targetPosition, moveProgress);
+
+        // Добавляем прыжок
+        if (jumpOnMove)
+        {
+            float jumpOffset = jumpCurve.Evaluate(moveProgress) * jumpHeight;
+            newPosition.y = startY + jumpOffset;
+        }
+
+        transform.position = newPosition;
 
         // Если rotateBeforeMove выключен, поворачиваем во время движения
         if (rotateOnMove && !rotateBeforeMove)
@@ -211,9 +250,10 @@ public class PlayerController : MonoBehaviour
         }
 
         // Проверяем, достигли ли мы цели
-        if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
+        if (moveProgress >= 1f)
         {
             transform.position = targetPosition;
+            transform.position = new Vector3(transform.position.x, startY, transform.position.z);
             isMoving = false;
         }
     }
