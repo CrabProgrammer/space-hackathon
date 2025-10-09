@@ -32,14 +32,24 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // Значения по умолчанию
         if (!PlayerPrefs.HasKey(MUSIC_VOL_KEY)) PlayerPrefs.SetFloat(MUSIC_VOL_KEY, 1f);
         if (!PlayerPrefs.HasKey(SFX_VOL_KEY)) PlayerPrefs.SetFloat(SFX_VOL_KEY, 1f);
 
-        ApplySavedState();
+        // ВАЖНО: запретить автозапуск источника до установки громкости
+        if (musicSource)
+        {
+            musicSource.playOnAwake = false;
+            musicSource.Stop();
+        }
+
+        ApplySavedState(); // применяем уровни сразу
         Debug.Log("[AudioManager] Init OK");
     }
-
+    void Start()
+    {
+        // На случай, если что-то позже в чужом Awake включило звук — повторно применим.
+        ApplySavedState();
+    }
     // ====== ПРИМЕНЕНИЕ СОХРАНЁННЫХ ЗНАЧЕНИЙ ======
     public void ApplySavedState()
     {
@@ -49,11 +59,16 @@ public class AudioManager : MonoBehaviour
         SetMixerDb(musicParam, ToDb(mv));
         SetMixerDb(sfxParam, ToDb(sv));
 
-        // Жизнь музыкального источника
         if (musicSource)
         {
-            if (mv > 0.001f && !musicSource.isPlaying) musicSource.Play();
-            if (mv <= 0.001f && musicSource.isPlaying) musicSource.Pause();
+            if (mv > 0.001f)
+            {
+                if (!musicSource.isPlaying) musicSource.Play();
+            }
+            else
+            {
+                if (musicSource.isPlaying) musicSource.Pause();
+            }
         }
     }
 
