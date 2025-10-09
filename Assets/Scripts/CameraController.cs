@@ -11,10 +11,15 @@ public class CameraController : MonoBehaviour
     [Header("Follow Settings")]
     [SerializeField] private float followSmoothX = 5f; // Скорость следования за игроком по X (влево-вправо)
     [SerializeField] private bool followPlayerX = true; // Следовать за игроком по X
-    [SerializeField] private bool followPlayerZ = false; // Следовать за игроком по Z (обычно false для Crossy Road)
+
+    [Header("Forward Jump Settings")]
+    [SerializeField] private bool followPlayerForward = true; // Прыгать вперёд при движении игрока
+    [SerializeField] [Range(0f, 1f)] private float forwardJumpAmount = 0.5f; // Насколько прыгает камера (0.5 = половина шага игрока)
+    [SerializeField] private float forwardJumpSpeed = 10f; // Скорость прыжка камеры вперёд
 
     private Vector3 offset; // Смещение камеры, вычисляется автоматически при старте
-    private Vector3 velocity = Vector3.zero;
+    private float lastPlayerZ; // Последняя позиция игрока по Z
+    private float targetCameraZ; // Целевая позиция камеры по Z
 
     void Start()
     {
@@ -22,7 +27,10 @@ public class CameraController : MonoBehaviour
         if (target != null)
         {
             offset = transform.position - target.position;
+            lastPlayerZ = target.position.z;
         }
+
+        targetCameraZ = transform.position.z;
     }
 
     void LateUpdate()
@@ -30,25 +38,31 @@ public class CameraController : MonoBehaviour
         if (target == null) return;
 
         // Постоянное движение камеры вперёд
-        transform.position += Vector3.forward * autoMoveSpeed * Time.deltaTime;
+        targetCameraZ += autoMoveSpeed * Time.deltaTime;
 
-        // Следование за игроком
+        // Следование за игроком при движении вперёд
+        if (followPlayerForward)
+        {
+            float playerZDelta = target.position.z - lastPlayerZ;
+            if (Mathf.Abs(playerZDelta) > 0.01f)
+            {
+                // Прыгаем вперёд на долю от движения игрока
+                targetCameraZ += playerZDelta * forwardJumpAmount;
+                lastPlayerZ = target.position.z;
+            }
+        }
+
+        // Плавно перемещаем камеру к целевой позиции по Z
         Vector3 currentPos = transform.position;
-        Vector3 targetPos = currentPos;
+        currentPos.z = Mathf.Lerp(currentPos.z, targetCameraZ, forwardJumpSpeed * Time.deltaTime);
 
         if (followPlayerX)
         {
             // Плавно следуем за игроком по X (влево-вправо)
-            targetPos.x = Mathf.Lerp(currentPos.x, target.position.x + offset.x, followSmoothX * Time.deltaTime);
+            currentPos.x = Mathf.Lerp(currentPos.x, target.position.x + offset.x, followSmoothX * Time.deltaTime);
         }
 
-        if (followPlayerZ)
-        {
-            // Опционально: следуем за игроком по Z (обычно отключено)
-            targetPos.z = target.position.z + offset.z;
-        }
-
-        transform.position = targetPos;
+        transform.position = currentPos;
     }
 
     // Установить цель для камеры

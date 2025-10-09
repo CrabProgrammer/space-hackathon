@@ -9,6 +9,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveDistance = 1f; // Размер одного блока
     [SerializeField] private float moveSpeed = 10f; // Скорость перемещения
 
+    [Header("Rotation Settings")]
+    [SerializeField] private bool rotateOnMove = true; // Поворачивать персонажа при движении
+    [SerializeField] private float rotationSpeed = 720f; // Скорость поворота (градусов в секунду)
+    [SerializeField] private bool rotateBeforeMove = true; // Сначала повернуться, потом двигаться
+
     [Header("Swipe Settings")]
     [SerializeField] private float minSwipeDistance = 50f; // Минимальное расстояние для распознавания свайпа (в пикселях)
 
@@ -17,7 +22,9 @@ public class PlayerController : MonoBehaviour
 
     private InputAction moveAction;
     private Vector3 targetPosition;
+    private Quaternion targetRotation;
     private bool isMoving = false;
+    private bool isRotating = false;
     private Vector2 lastMoveInput;
 
     // Для обработки свайпов
@@ -54,12 +61,21 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         targetPosition = transform.position;
+        targetRotation = transform.rotation;
     }
 
     void Update()
     {
         HandleTouchInput();
-        MoveToTarget();
+
+        if (isRotating)
+        {
+            RotateToTarget();
+        }
+        else if (isMoving)
+        {
+            MoveToTarget();
+        }
     }
 
     // Обработка клавиатурного ввода через Input System
@@ -147,19 +163,52 @@ public class PlayerController : MonoBehaviour
 
     void MovePlayer(Vector3 direction)
     {
-        if (isMoving) return;
+        if (isMoving || isRotating) return;
 
         // Вычисляем новую целевую позицию
         targetPosition = transform.position + direction * moveDistance;
+
+        // Устанавливаем целевой поворот в направлении движения
+        if (rotateOnMove && direction != Vector3.zero)
+        {
+            targetRotation = Quaternion.LookRotation(direction);
+
+            // Если нужно сначала повернуться, запускаем поворот
+            if (rotateBeforeMove && Quaternion.Angle(transform.rotation, targetRotation) > 1f)
+            {
+                isRotating = true;
+                return;
+            }
+        }
+
+        // Сразу начинаем движение
         isMoving = true;
+    }
+
+    void RotateToTarget()
+    {
+        // Плавно поворачиваем игрока к целевому направлению на месте
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+        // Проверяем, завершён ли поворот
+        if (Quaternion.Angle(transform.rotation, targetRotation) < 0.1f)
+        {
+            transform.rotation = targetRotation;
+            isRotating = false;
+            isMoving = true; // Начинаем движение после завершения поворота
+        }
     }
 
     void MoveToTarget()
     {
-        if (!isMoving) return;
-
         // Плавно перемещаем игрока к целевой позиции
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+
+        // Если rotateBeforeMove выключен, поворачиваем во время движения
+        if (rotateOnMove && !rotateBeforeMove)
+        {
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
 
         // Проверяем, достигли ли мы цели
         if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
