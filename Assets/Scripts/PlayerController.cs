@@ -1,0 +1,181 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+
+public class PlayerController : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    [SerializeField] private float moveDistance = 1f; // Размер одного блока
+    [SerializeField] private float moveSpeed = 10f; // Скорость перемещения
+
+    [Header("Swipe Settings")]
+    [SerializeField] private float minSwipeDistance = 50f; // Минимальное расстояние для распознавания свайпа (в пикселях)
+
+    [Header("Input")]
+    [SerializeField] private InputActionAsset inputActions;
+
+    private InputAction moveAction;
+    private Vector3 targetPosition;
+    private bool isMoving = false;
+    private Vector2 lastMoveInput;
+
+    // Для обработки свайпов
+    private Vector2 startTouchPosition;
+    private bool isSwiping = false;
+
+    void OnEnable()
+    {
+        // Включаем Enhanced Touch
+        EnhancedTouchSupport.Enable();
+
+        // Получаем действие Move из Input Actions
+        if (inputActions != null)
+        {
+            moveAction = inputActions.FindActionMap("Player").FindAction("Move");
+            moveAction.Enable();
+            moveAction.performed += OnMovePerformed;
+        }
+    }
+
+    void OnDisable()
+    {
+        // Отключаем Enhanced Touch
+        EnhancedTouchSupport.Disable();
+
+        // Отписываемся от событий
+        if (moveAction != null)
+        {
+            moveAction.performed -= OnMovePerformed;
+            moveAction.Disable();
+        }
+    }
+
+    void Start()
+    {
+        targetPosition = transform.position;
+    }
+
+    void Update()
+    {
+        HandleTouchInput();
+        MoveToTarget();
+    }
+
+    // Обработка клавиатурного ввода через Input System
+    private void OnMovePerformed(InputAction.CallbackContext context)
+    {
+        if (isMoving) return;
+
+        Vector2 input = context.ReadValue<Vector2>();
+
+        // Определяем дискретное направление (одно движение за нажатие)
+        if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
+        {
+            // Горизонтальное движение
+            if (input.x > 0.5f)
+                MovePlayer(Vector3.right);
+            else if (input.x < -0.5f)
+                MovePlayer(Vector3.left);
+        }
+        else
+        {
+            // Вертикальное движение
+            if (input.y > 0.5f)
+                MovePlayer(Vector3.forward);
+            else if (input.y < -0.5f)
+                MovePlayer(Vector3.back);
+        }
+    }
+
+    // Обработка свайпов на мобильных устройствах
+    void HandleTouchInput()
+    {
+        if (isMoving) return;
+
+        // Используем Enhanced Touch API
+        if (Touch.activeTouches.Count > 0)
+        {
+            Touch touch = Touch.activeTouches[0];
+
+            if (touch.phase == UnityEngine.InputSystem.TouchPhase.Began)
+            {
+                startTouchPosition = touch.screenPosition;
+                isSwiping = true;
+            }
+            else if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended && isSwiping)
+            {
+                Vector2 endTouchPosition = touch.screenPosition;
+                DetectSwipe(endTouchPosition);
+                isSwiping = false;
+            }
+        }
+        }
+
+    void DetectSwipe(Vector2 endPosition)
+    {
+        Vector2 swipeDelta = endPosition - startTouchPosition;
+
+        // Если свайп короткий - это тап, двигаем вперёд
+        if (swipeDelta.magnitude < minSwipeDistance)
+        {
+            MovePlayer(Vector3.forward);
+            return;
+        }
+
+        // Нормализуем направление
+        swipeDelta.Normalize();
+
+        // Определяем направление свайпа
+        if (Mathf.Abs(swipeDelta.x) > Mathf.Abs(swipeDelta.y))
+        {
+            // Горизонтальный свайп
+            if (swipeDelta.x > 0)
+                MovePlayer(Vector3.right);
+            else
+                MovePlayer(Vector3.left);
+        }
+        else
+        {
+            // Вертикальный свайп
+            if (swipeDelta.y > 0)
+                MovePlayer(Vector3.forward);
+            else
+                MovePlayer(Vector3.back);
+        }
+    }
+
+    void MovePlayer(Vector3 direction)
+    {
+        if (isMoving) return;
+
+        // Вычисляем новую целевую позицию
+        targetPosition = transform.position + direction * moveDistance;
+        isMoving = true;
+    }
+
+    void MoveToTarget()
+    {
+        if (!isMoving) return;
+
+        // Плавно перемещаем игрока к целевой позиции
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+
+        // Проверяем, достигли ли мы цели
+        if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
+        {
+            transform.position = targetPosition;
+            isMoving = false;
+        }
+    }
+
+    // Опциональный метод для проверки границ
+    public void SetBounds(float minX, float maxX, float minZ, float maxZ)
+    {
+        Vector3 clampedPosition = transform.position;
+        clampedPosition.x = Mathf.Clamp(clampedPosition.x, minX, maxX);
+        clampedPosition.z = Mathf.Clamp(clampedPosition.z, minZ, maxZ);
+        transform.position = clampedPosition;
+        targetPosition = clampedPosition;
+    }
+}
