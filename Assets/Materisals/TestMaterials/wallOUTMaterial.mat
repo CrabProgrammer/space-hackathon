@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: wall1Material
+  m_Name: wallOUTMaterial
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 7560637913047297855, guid: e18cef49b9c1dad4d97a45975cc70152, type: 3}
   m_ModifiedSerializedProperties: 8
