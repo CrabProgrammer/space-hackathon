@@ -5,18 +5,25 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    [Header("Mixer")]
+    [Header("Mixer & Exposed Params")]
+    [Tooltip("Ссылка на Master.mixer")]
     public AudioMixer mixer;
+
+    [Tooltip("Имя параметра громкости музыки в Exposed Parameters")]
     public string musicParam = "MusicVolume";
+
+    [Tooltip("Имя параметра громкости SFX в Exposed Parameters")]
     public string sfxParam = "SFXVolume";
 
-    [Header("Sources")]
-    public AudioSource musicSource;
-    public AudioSource uiSfxSource;
+    [Header("Sources (должны выходить на группы Music/SFX)")]
+    public AudioSource musicSource;   // Output = Master/Music, Volume=1
+    public AudioSource uiSfxSource;   // Output = Master/SFX, Volume=1
 
+    // PlayerPrefs keys
     public const string MUSIC_VOL_KEY = "MusicVolume01";
     public const string SFX_VOL_KEY = "SfxVolume01";
 
+    // Диапазон микшера: ~[-80..0] dB
     const float MIN_DB = -80f;
 
     void Awake()
@@ -25,46 +32,83 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        // Значения по умолчанию
         if (!PlayerPrefs.HasKey(MUSIC_VOL_KEY)) PlayerPrefs.SetFloat(MUSIC_VOL_KEY, 1f);
         if (!PlayerPrefs.HasKey(SFX_VOL_KEY)) PlayerPrefs.SetFloat(SFX_VOL_KEY, 1f);
 
         ApplySavedState();
-        Debug.Log("[AudioManager] Инициализация завершена");
+        Debug.Log("[AudioManager] Init OK");
     }
 
+    // ====== ПРИМЕНЕНИЕ СОХРАНЁННЫХ ЗНАЧЕНИЙ ======
     public void ApplySavedState()
     {
-        SetMusicVolume01(PlayerPrefs.GetFloat(MUSIC_VOL_KEY, 1f));
-        SetSfxVolume01(PlayerPrefs.GetFloat(SFX_VOL_KEY, 1f));
+        float mv = PlayerPrefs.GetFloat(MUSIC_VOL_KEY, 1f);
+        float sv = PlayerPrefs.GetFloat(SFX_VOL_KEY, 1f);
 
-        if (musicSource && !musicSource.isPlaying)
-            musicSource.Play();
+        SetMixerDb(musicParam, ToDb(mv));
+        SetMixerDb(sfxParam, ToDb(sv));
+
+        // Жизнь музыкального источника
+        if (musicSource)
+        {
+            if (mv > 0.001f && !musicSource.isPlaying) musicSource.Play();
+            if (mv <= 0.001f && musicSource.isPlaying) musicSource.Pause();
+        }
     }
 
+    // ====== ПУБЛИЧНЫЕ УСТАНОВКИ И СОХРАНЕНИЕ ======
     public void SetMusicVolume01(float v01)
     {
-        Debug.Log($"[AudioManager] Устанавливаю громкость музыки: {v01:0.00}");
-
+        v01 = Mathf.Clamp01(v01);
         PlayerPrefs.SetFloat(MUSIC_VOL_KEY, v01);
-        if (mixer) mixer.SetFloat(musicParam, ToDb(v01));
+        PlayerPrefs.Save();
 
-        if (v01 <= 0.001f && musicSource.isPlaying)
-            musicSource.Pause();
-        else if (v01 > 0.001f && !musicSource.isPlaying)
-            musicSource.Play();
+        SetMixerDb(musicParam, ToDb(v01));
+
+        if (musicSource)
+        {
+            if (v01 <= 0.001f && musicSource.isPlaying) musicSource.Pause();
+            else if (v01 > 0.001f && !musicSource.isPlaying) musicSource.Play();
+        }
+
+        Debug.Log($"[AudioManager] Music = {v01:0.00}");
     }
 
     public void SetSfxVolume01(float v01)
     {
-        Debug.Log($"[AudioManager] Устанавливаю громкость SFX: {v01:0.00}");
-
+        v01 = Mathf.Clamp01(v01);
         PlayerPrefs.SetFloat(SFX_VOL_KEY, v01);
-        if (mixer) mixer.SetFloat(sfxParam, ToDb(v01));
+        PlayerPrefs.Save();
+
+        SetMixerDb(sfxParam, ToDb(v01));
+        Debug.Log($"[AudioManager] SFX = {v01:0.00}");
     }
 
+    // ====== ВСПОМОГАТЕЛЬНОЕ ======
     static float ToDb(float v01)
     {
+        // 0..1 → -80..0 dB (логарифмически)
         v01 = Mathf.Clamp(v01, 0.0001f, 1f);
         return Mathf.Log10(v01) * 20f;
+    }
+
+    bool SetMixerDb(string param, float db)
+    {
+        if (!mixer)
+        {
+            Debug.LogError("[AudioManager] Mixer не назначен на компоненте!");
+            return false;
+        }
+        bool ok = mixer.SetFloat(param, db);
+        if (!ok) Debug.LogError($"[AudioManager] Параметр '{param}' не найден в AudioMixer (Expose Volume и имя должно совпадать).");
+        return ok;
+    }
+
+    // Можно дергать из UI-кнопок для звука интерфейса
+    public void PlayUiClick(AudioClip clip)
+    {
+        if (uiSfxSource && clip && PlayerPrefs.GetFloat(SFX_VOL_KEY, 1f) > 0.001f)
+            uiSfxSource.PlayOneShot(clip);
     }
 }
