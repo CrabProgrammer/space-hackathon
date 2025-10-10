@@ -85,7 +85,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        pauseController = FindObjectOfType<PauseUIController>();
+        pauseController = FindFirstObjectByType<PauseUIController>();
         targetPosition = transform.position;
         startPosition = transform.position;
         targetRotation = transform.rotation;

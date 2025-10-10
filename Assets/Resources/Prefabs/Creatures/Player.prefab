@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 104659958920969189}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -117,6 +117,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c7baa3fa6b21094b942197dbca3e9b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  stepSound: {fileID: 8300000, guid: 99498ff33a125c747969262f58ee2ba7, type: 3}
+  stepVolume: 1
+  deathSound: {fileID: 8300000, guid: 9b90bc9c4014d5c4d803368351333d72, type: 3}
+  deathVolume: 1
   moveDistance: 1
   moveSpeed: 10
   rotateOnMove: 1
