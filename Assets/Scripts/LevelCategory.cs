@@ -7,7 +7,8 @@ public enum LevelCategoryType
 {
     Uncategorized,
     Labyrinths,
-    Turrets
+    Turrets,
+    Robots
 }
 
 /// <summary>

@@ -138,6 +138,8 @@ GameObject:
   - component: {fileID: 3696856855208225737}
   - component: {fileID: 7201432447269494595}
   - component: {fileID: 3500956359460891066}
+  - component: {fileID: 3233652764890124361}
+  - component: {fileID: 882398631778579520}
   m_Layer: 0
   m_Name: Robot
   m_TagString: Untagged
@@ -228,8 +230,56 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.7, y: 1.7, z: 0.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &3233652764890124361
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948954792905510255}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!114 &882398631778579520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948954792905510255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de939cf733d84284ea87298064cc7441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobotController
+  moveDistance: 1
+  moveSpeed: 5
+  moveDelay: 0.5
+  rotationSpeed: 360
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  checkRadius: 0.4
+  groundCheckDistance: 3
 --- !u!1 &2031565833320714472
 GameObject:
   m_ObjectHideFlags: 0
@@ -1649,7 +1699,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2165279414092788164}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: 4c8a3e881f0e74047880fe98dfef547b, type: 3}
   m_Controller: {fileID: 9100000, guid: c044f05b60c45c146be52c2dcf0300ad, type: 2}
   m_CullingMode: 0
