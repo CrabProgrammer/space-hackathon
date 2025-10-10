@@ -35,14 +35,33 @@ public class AudioManager : MonoBehaviour
         if (!PlayerPrefs.HasKey(MUSIC_VOL_KEY)) PlayerPrefs.SetFloat(MUSIC_VOL_KEY, 1f);
         if (!PlayerPrefs.HasKey(SFX_VOL_KEY)) PlayerPrefs.SetFloat(SFX_VOL_KEY, 1f);
 
-        // ВАЖНО: запретить автозапуск источника до установки громкости
+        // --- САМОНАСТРОЙКА UI SFX SOURCE ---
+        if (uiSfxSource == null)
+        {
+            var go = new GameObject("UI_SFX_Source");
+            go.transform.SetParent(transform);
+            uiSfxSource = go.AddComponent<AudioSource>();
+            uiSfxSource.playOnAwake = false;
+            uiSfxSource.spatialBlend = 0f;
+            uiSfxSource.dopplerLevel = 0f;
+            uiSfxSource.ignoreListenerPause = true;
+
+            // Если микшер задан — попробуем найти группу SFX
+            if (mixer != null)
+            {
+                var groups = mixer.FindMatchingGroups("SFX");
+                if (groups != null && groups.Length > 0)
+                    uiSfxSource.outputAudioMixerGroup = groups[0];
+            }
+        }
+
         if (musicSource)
         {
             musicSource.playOnAwake = false;
             musicSource.Stop();
         }
 
-        ApplySavedState(); // применяем уровни сразу
+        ApplySavedState();
         Debug.Log("[AudioManager] Init OK");
     }
     void Start()
