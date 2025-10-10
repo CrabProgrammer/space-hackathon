@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using System.Collections;
 
 public class PauseUIController : MonoBehaviour
@@ -23,6 +24,11 @@ public class PauseUIController : MonoBehaviour
     [Header("SFX (опционально)")]
     public AudioClip click; // звук клика (если пусто, AudioManager возьмёт дефолт)
 
+    [Header("Input")]
+    [SerializeField] private InputActionAsset inputActions;
+
+    private InputAction pauseAction;
+
     public bool IsPaused { get; private set; }
     public void __TestLog() { Debug.Log("[PauseUI] click"); }
     void Awake()
@@ -40,15 +46,50 @@ public class PauseUIController : MonoBehaviour
         if (exit_btn) exit_btn.onClick.AddListener(ExitToMainMenu);
     }
 
-    void Update()
+    void OnEnable()
+    {
+        // Настройка Input System для кнопки Escape/Pause
+        if (inputActions != null)
+        {
+            // Пытаемся найти действие "Pause" или "Cancel" в UI action map
+            var uiActionMap = inputActions.FindActionMap("UI");
+            if (uiActionMap != null)
+            {
+                pauseAction = uiActionMap.FindAction("Cancel");
+                if (pauseAction == null)
+                {
+                    // Если нет Cancel, пробуем найти Pause
+                    pauseAction = uiActionMap.FindAction("Pause");
+                }
+            }
+
+            // Если не нашли в UI, создадим простую проверку через Keyboard
+            if (pauseAction == null)
+            {
+                pauseAction = new InputAction("Pause", binding: "<Keyboard>/escape");
+                pauseAction.AddBinding("<Keyboard>/pause");
+            }
+
+            pauseAction.Enable();
+            pauseAction.performed += OnPausePerformed;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (pauseAction != null)
+        {
+            pauseAction.performed -= OnPausePerformed;
+            pauseAction.Disable();
+        }
+    }
+
+    private void OnPausePerformed(InputAction.CallbackContext context)
     {
         // Esc — открыть/закрыть
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (!IsPaused) OpenPause();
-            else if (optionsRoot && optionsRoot.activeSelf) ToggleOptions(); // закрыть опции
-            else Resume();
-        }
+        if (!IsPaused) OpenPause();
+        else if (optionsRoot && optionsRoot.activeSelf) ToggleOptions(); // закрыть опции
+        else Resume();
     }
 
     // ---------- API ----------
@@ -79,11 +120,8 @@ public class PauseUIController : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        // КЛЮЧЕВАЯ СТРОКА: обнуляет состояния кнопок/тачей текущего кадра
-        Input.ResetInputAxes();
-
-        // опционально: на всякий случай приглушим ввод на пару десятков мс
-        // InputGuard.BlockFor(0.05f);
+        // При использовании нового Input System сброс не требуется
+        // Input.ResetInputAxes(); - старый Input System
     }
 
 
