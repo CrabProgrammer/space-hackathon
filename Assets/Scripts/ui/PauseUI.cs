@@ -1,0 +1,148 @@
+﻿using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using System.Collections;
+
+public class PauseUIController : MonoBehaviour
+{
+    [Header("Roots")]
+    public GameObject panelRoot;     // окно паузы (панель с кнопками)
+    public GameObject optionsRoot;   // подменю Options (можно оставить пустым)
+
+    [Header("Buttons")]
+    public Button openUIButton;      // твоя кнопка, что открывает паузу
+    public Button continue_btn;
+    public Button restart_btn;
+    public Button options_btn;
+    public Button exit_btn;
+
+    [Header("Scenes")]
+    public string mainMenuScene = "MainMenu";     // куда уйдём по Exit
+    public string loadingScene = "";             // если хочешь грузить через LoadingScreen (иначе оставь пустым)
+
+    [Header("SFX (опционально)")]
+    public AudioClip click; // звук клика (если пусто, AudioManager возьмёт дефолт)
+
+    public bool IsPaused { get; private set; }
+    public void __TestLog() { Debug.Log("[PauseUI] click"); }
+    void Awake()
+    {
+        // Стартовое состояние
+        if (panelRoot) panelRoot.SetActive(false);
+        if (optionsRoot) optionsRoot.SetActive(false);
+
+        // Привязка кнопок
+        if (openUIButton) openUIButton.onClick.AddListener(OpenPause);
+
+        if (continue_btn) continue_btn.onClick.AddListener(Resume);
+        if (restart_btn) restart_btn.onClick.AddListener(Restart);
+        if (options_btn) options_btn.onClick.AddListener(ToggleOptions);
+        if (exit_btn) exit_btn.onClick.AddListener(ExitToMainMenu);
+    }
+
+    void Update()
+    {
+        // Esc — открыть/закрыть
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (!IsPaused) OpenPause();
+            else if (optionsRoot && optionsRoot.activeSelf) ToggleOptions(); // закрыть опции
+            else Resume();
+        }
+    }
+
+    // ---------- API ----------
+    public void OpenPause()
+    {
+        // Если уже стоит пауза — повторное нажатие снимает её
+        if (IsPaused)
+        {
+            Resume();
+            return;
+        }
+
+        IsPaused = true;
+        Time.timeScale = 0f;
+        AudioListener.pause = false; // чтобы клики звучали
+
+        if (panelRoot) panelRoot.SetActive(true);
+        if (optionsRoot) optionsRoot.SetActive(false);
+    }
+
+    public void Resume()
+    {
+        if (!IsPaused) return;
+        IsPaused = false;
+
+        if (panelRoot) panelRoot.SetActive(false);
+        if (optionsRoot) optionsRoot.SetActive(false);
+
+        Time.timeScale = 1f;
+
+        // КЛЮЧЕВАЯ СТРОКА: обнуляет состояния кнопок/тачей текущего кадра
+        Input.ResetInputAxes();
+
+        // опционально: на всякий случай приглушим ввод на пару десятков мс
+        // InputGuard.BlockFor(0.05f);
+    }
+
+
+    public void ToggleOptions()
+    {
+        if (!optionsRoot) return;
+        bool show = !optionsRoot.activeSelf;
+        optionsRoot.SetActive(show);
+        if (panelRoot) panelRoot.SetActive(!show);
+    }
+
+    public void Restart()
+    {
+        // чтобы звук не обрубился — звук → следующий кадр → загрузка
+        ClickThen(() =>
+        {
+            Time.timeScale = 1f;
+            if (!string.IsNullOrEmpty(loadingScene))
+            {
+                // через сцену загрузки
+                SceneManager.LoadScene(loadingScene);
+                // если используешь свой Loader — замени на Loader.Load(SceneManager.GetActiveScene().name);
+            }
+            else
+            {
+                // мгновенный рестарт текущей сцены
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+        });
+    }
+
+    public void ExitToMainMenu()
+    {
+        ClickThen(() =>
+        {
+            Time.timeScale = 1f;
+            if (!string.IsNullOrEmpty(loadingScene))
+            {
+                SceneManager.LoadScene(loadingScene);
+                // или Loader.Load(mainMenuScene);
+            }
+            else
+            {
+                SceneManager.LoadScene(mainMenuScene);
+            }
+        });
+    }
+
+    // ---------- утилита: играет клик и выполняет действие на следующий кадр ----------
+    void ClickThen(System.Action action)
+    {
+        if (AudioManager.Instance)
+            AudioManager.Instance.PlayUiClick(click);
+        StartCoroutine(InvokeNextFrame(action));
+    }
+
+    IEnumerator InvokeNextFrame(System.Action action)
+    {
+        yield return null; // дать звуку стартануть
+        action?.Invoke();
+    }
+}
