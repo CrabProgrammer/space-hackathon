@@ -213,7 +213,6 @@ public class PlayerController : MonoBehaviour
         // Проверяем, нет ли препятствия в целевой позиции
         if (Physics.CheckSphere(potentialPosition, checkRadius, obstacleLayer))
         {
-            Debug.Log("Движение заблокировано: препятствие");
             return; // Не двигаемся, если есть препятствие
         }
 
@@ -313,7 +312,7 @@ public class PlayerController : MonoBehaviour
         // Если нет земли или упали ниже порога - запускаем процесс перезагрузки
         if (!hasGround || transform.position.y < fallThreshold)
         {
-            Debug.Log("Игрок упал! Перезагрузка через " + reloadDelay + " сек...");
+            Debug.Log("Игрок получил урон от падения!");
 
             if (AudioManager.Instance && deathSound)
             {

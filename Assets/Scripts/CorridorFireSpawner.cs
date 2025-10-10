@@ -57,8 +57,6 @@ public class CorridorFireSpawner : MonoBehaviour
 
         // Спавним огонь согласно сетке
         SpawnFireObjects();
-
-        Debug.Log($"Заспавнено {spawnedFires.Count} огней. Безопасный путь: {safePath.Count} клеток");
     }
 
     /// <summary>

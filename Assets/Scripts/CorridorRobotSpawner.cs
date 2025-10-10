@@ -133,8 +133,6 @@ public class CorridorRobotSpawner : MonoBehaviour
             SpawnRobot(pos, rotation, moveDirection, targetSteps);
         }
 
-        Debug.Log($"Заспавнено {spawnedRobots.Count} роботов");
-
         // Создаём триггер активации
         if (createActivationTrigger)
         {
@@ -153,8 +151,6 @@ public class CorridorRobotSpawner : MonoBehaviour
         {
             robotController.Initialize(direction, steps);
         }
-
-        Debug.Log($"Робот заспавнился на позиции {position} с {steps} шагами к центру, направление: {direction}");
     }
 
     private void CreateActivationTrigger()
@@ -190,8 +186,6 @@ public class CorridorRobotSpawner : MonoBehaviour
 
         // Добавляем скрипт активации
         activationTrigger.AddComponent<RobotActivationTrigger>();
-
-        Debug.Log($"Создан триггер активации роботов на позиции {triggerPosition}");
     }
 
     [ContextMenu("Clear Robots")]

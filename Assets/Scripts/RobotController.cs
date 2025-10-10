@@ -57,7 +57,6 @@ public class RobotController : MonoBehaviour
         {
             isActivated = true;
             nextMoveTime = Time.time + moveDelay;
-            Debug.Log($"Робот активирован на позиции {transform.position}");
         }
     }
 
@@ -224,7 +223,7 @@ public class RobotController : MonoBehaviour
         if (!hasKilledPlayer && collision.gameObject.CompareTag(playerTag))
         {
             hasKilledPlayer = true;
-            Debug.Log($"Робот столкнулся с игроком! Перезагрузка через {reloadDelay} сек...");
+            Debug.Log("Игрок получил урон от робота!");
             StartCoroutine(ReloadSceneAfterDelay());
         }
     }
@@ -235,7 +234,7 @@ public class RobotController : MonoBehaviour
         if (!hasKilledPlayer && other.CompareTag(playerTag))
         {
             hasKilledPlayer = true;
-            Debug.Log($"Робот столкнулся с игроком (триггер)! Перезагрузка через {reloadDelay} сек...");
+            Debug.Log("Игрок получил урон от робота!");
             StartCoroutine(ReloadSceneAfterDelay());
         }
     }

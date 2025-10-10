@@ -20,7 +20,7 @@ public class AsteroidHazard : MonoBehaviour
         if (!isTriggered && collision.gameObject.CompareTag(playerTag))
         {
             isTriggered = true;
-            Debug.Log($"Игрок столкнулся с астероидом! Перезагрузка через {reloadDelay} сек...");
+            Debug.Log("Игрок получил урон от астероида!");
 
             // Воспроизводим звук смерти
             if (AudioManager.Instance && deathSound)

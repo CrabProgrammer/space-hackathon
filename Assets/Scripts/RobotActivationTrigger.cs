@@ -21,8 +21,6 @@ public class RobotActivationTrigger : MonoBehaviour
 
             ActivateRobots();
             hasActivated = true;
-
-            Debug.Log($"Игрок вошёл в зону активации роботов: {gameObject.name}");
         }
     }
 
@@ -39,14 +37,10 @@ public class RobotActivationTrigger : MonoBehaviour
                 : GetComponentsInChildren<RobotController>(true);
         }
 
-        int activatedCount = 0;
         foreach (RobotController robot in robots)
         {
             robot.Activate();
-            activatedCount++;
         }
-
-        Debug.Log($"Активировано {activatedCount} роботов через триггер {gameObject.name}");
     }
 
     // Визуализация триггерной зоны

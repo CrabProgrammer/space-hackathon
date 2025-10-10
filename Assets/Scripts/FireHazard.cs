@@ -16,7 +16,7 @@ public class FireHazard : MonoBehaviour
         if (!isTriggered && other.CompareTag(playerTag))
         {
             isTriggered = true;
-            Debug.Log($"Игрок наступил на огонь! Перезагрузка через {reloadDelay} сек...");
+            Debug.Log("Игрок получил урон от огня!");
             StartCoroutine(ReloadSceneAfterDelay());
         }
     }

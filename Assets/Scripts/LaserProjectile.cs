@@ -23,13 +23,19 @@ public class LaserProjectile : MonoBehaviour
     {
         spawnTime = Time.time;
 
-        // Находим все коллайдеры в дочерних объектах и добавляем к ним обработчик
-        Collider[] childColliders = GetComponentsInChildren<Collider>();
+        // Находим все коллайдеры в дочерних объектах и на самом объекте
+        Collider[] childColliders = GetComponentsInChildren<Collider>(true);
+
         foreach (Collider col in childColliders)
         {
-            // Добавляем компонент-передатчик столкновений
-            LaserCollisionForwarder forwarder = col.gameObject.AddComponent<LaserCollisionForwarder>();
-            forwarder.parentLaser = this;
+            // Проверяем, есть ли уже forwarder
+            LaserCollisionForwarder existingForwarder = col.GetComponent<LaserCollisionForwarder>();
+            if (existingForwarder == null)
+            {
+                // Добавляем компонент-передатчик столкновений
+                LaserCollisionForwarder forwarder = col.gameObject.AddComponent<LaserCollisionForwarder>();
+                forwarder.parentLaser = this;
+            }
         }
     }
 
@@ -47,7 +53,7 @@ public class LaserProjectile : MonoBehaviour
         {
             if (!isReloading)
             {
-                Debug.Log("Лазер попал в игрока! Перезагрузка через " + reloadDelay + " сек...");
+                Debug.Log("Игрок получил урон от лазера!");
                 isReloading = true;
                 StartCoroutine(ReloadSceneAfterDelay());
             }
@@ -100,6 +106,14 @@ public class LaserCollisionForwarder : MonoBehaviour
         if (parentLaser != null)
         {
             parentLaser.OnChildCollision(other);
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (parentLaser != null)
+        {
+            parentLaser.OnChildCollision(collision.collider);
         }
     }
 }
