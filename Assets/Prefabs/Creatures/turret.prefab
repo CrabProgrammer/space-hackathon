@@ -83,5 +83,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 60439309d0da8b344b1bf609c8bb31d4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3471546295836758221}
   m_SourcePrefab: {fileID: 100100000, guid: 60439309d0da8b344b1bf609c8bb31d4, type: 3}
+--- !u!1 &3298449308603644735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 60439309d0da8b344b1bf609c8bb31d4, type: 3}
+  m_PrefabInstance: {fileID: 2379901690540115566}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3471546295836758221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298449308603644735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c3f23d2c9867b48af80250e3a866ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurretController
+  laserPrefab: {fileID: 838086233115253977, guid: 00354ee17aa98f84986246bdb596e4db, type: 3}
+  firePoint: {fileID: 0}
+  spawnOffset: {x: 0, y: 0.2, z: 0.5}
+  laserRotationOffset: {x: 0, y: 0, z: 0}
+  minFireDelay: 1
+  maxFireDelay: 3
+  initialDelay: 1
+  minLaserSpeed: 3
+  maxLaserSpeed: 7

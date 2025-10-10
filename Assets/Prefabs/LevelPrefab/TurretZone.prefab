@@ -720,7 +720,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8188728897877077346}
   - component: {fileID: 1654893816603190946}
-  - component: {fileID: 3442945527893733200}
   m_Layer: 0
   m_Name: TurretZone
   m_TagString: Untagged
@@ -762,35 +761,8 @@ MonoBehaviour:
   corridorLength: 8
   cellSize: 1
   turretPrefab: {fileID: 3298449308603644735, guid: 4550fa9f99ba38b44ab0b9405e28ed7f, type: 3}
-  spawnOnLeftWall: 1
-  spawnOnRightWall: 1
-  spawnOnFrontWall: 0
-  spawnOnBackWall: 0
-  turretSpacing: 2
-  turretOffset: {x: 0, y: 0, z: 0}
-  spawnOnStart: 1
-  clearOnSpawn: 1
---- !u!114 &3442945527893733200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4802360530197321900}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dc55bdef5056c443b172a66c0eb410f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CorridorTurretSpawner
-  corridorWidth: 9
-  corridorLength: 8
-  cellSize: 1
-  turretPrefab: {fileID: 3298449308603644735, guid: 4550fa9f99ba38b44ab0b9405e28ed7f, type: 3}
-  spawnOnLeftWall: 1
-  spawnOnRightWall: 1
-  spawnOnFrontWall: 0
-  spawnOnBackWall: 0
-  turretSpacing: 2
+  minTurrets: 4
+  turretSpawnChance: 0.6
   turretOffset: {x: 0, y: 0, z: 0}
   spawnOnStart: 1
   clearOnSpawn: 1
