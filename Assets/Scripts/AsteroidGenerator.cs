@@ -25,9 +25,6 @@ public class AsteroidGenerator : MonoBehaviour
     [SerializeField] private float despawnX = 10f; // X координата, на которой объект удаляется
     [SerializeField] private bool useDespawn = true; // Использовать автоматическое удаление
 
-    [Header("Debug")]
-    [SerializeField] private bool showDebugInfo = false; // Показывать отладочную информацию
-
     private List<GameObject> activeObjects = new List<GameObject>();
     private Dictionary<GameObject, float> objectSpeeds = new Dictionary<GameObject, float>(); // Скорость каждого астероида
     private float spawnTimer = 0f;
@@ -107,10 +104,6 @@ public class AsteroidGenerator : MonoBehaviour
         // Если не удалось создать из префаба - НЕ создаём ничего, просто возвращаемся
         if (asteroid == null)
         {
-            if (showDebugInfo)
-            {
-                Debug.LogWarning($"AsteroidGenerator: Не удалось создать астероид - префабы не указаны или null");
-            }
             return;
         }
 
@@ -121,11 +114,6 @@ public class AsteroidGenerator : MonoBehaviour
 
         activeObjects.Add(asteroid);
         objectSpeeds[asteroid] = asteroidSpeed;
-
-        if (showDebugInfo)
-        {
-            Debug.Log($"AsteroidGenerator: Создан астероид {asteroid.name} на позиции {position} со скоростью {asteroidSpeed:F2}");
-        }
     }
 
     /// <summary>
@@ -191,11 +179,6 @@ public class AsteroidGenerator : MonoBehaviour
 
                 if (shouldDespawn)
                 {
-                    if (showDebugInfo)
-                    {
-                        Debug.Log($"AsteroidGenerator: Удалён астероид {activeObjects[i].name} на X={objX:F1}");
-                    }
-
                     objectSpeeds.Remove(activeObjects[i]);
                     Destroy(activeObjects[i]);
                     activeObjects.RemoveAt(i);
@@ -210,26 +193,6 @@ public class AsteroidGenerator : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Визуализация зоны спавна и удаления в редакторе
-    /// </summary>
-    private void OnDrawGizmos()
-    {
-        if (!showDebugInfo) return;
-
-        // Зона спавна (зелёная)
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(spawnPosition, 0.5f);
-
-        // Линия движения (жёлтая)
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawRay(spawnPosition, moveDirection.normalized * Mathf.Abs(despawnX - spawnPosition.x));
-
-        // Зона удаления (красная)
-        Gizmos.color = Color.red;
-        Vector3 despawnPosition = new Vector3(despawnX, spawnPosition.y, spawnPosition.z);
-        Gizmos.DrawWireSphere(despawnPosition, 0.5f);
-    }
 
     // Публичные методы для внешнего управления
     public int GetActiveObjectsCount() => activeObjects.Count;

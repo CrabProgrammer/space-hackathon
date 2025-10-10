@@ -62,6 +62,11 @@ public class PlayerController : MonoBehaviour
 
     private PauseUIController pauseController;
 
+    // Кэш для Physics.Raycast результатов - оптимизация
+    private float lastGroundCheckTime = 0f;
+    private const float groundCheckInterval = 0.1f; // Проверяем землю 10 раз в секунду вместо каждого кадра
+    private bool cachedHasGround = true;
+
     // [ANIM] Инициализация аниматора и хэшей
     void Awake()
     {
@@ -324,16 +329,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Проверка падения
+    // Проверка падения (оптимизирована: кэшированные проверки земли)
     void CheckForFall()
     {
         if (isFalling) return; // Уже падаем, не проверяем снова
 
-        // Проверяем, есть ли земля под персонажем
-        bool hasGround = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance);
+        // Обновляем кэш земли с интервалом, а не каждый кадр
+        if (Time.time - lastGroundCheckTime >= groundCheckInterval)
+        {
+            cachedHasGround = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance);
+            lastGroundCheckTime = Time.time;
+        }
 
         // Если нет земли или упали ниже порога - запускаем процесс перезагрузки
-        if (!hasGround || transform.position.y < fallThreshold)
+        if (!cachedHasGround || transform.position.y < fallThreshold)
         {
             Debug.Log("Игрок получил урон от падения!");
 
