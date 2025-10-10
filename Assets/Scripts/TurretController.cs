@@ -1,7 +1,11 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class TurretController : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioSource fireSource;  // локальный источник звука
+    [SerializeField] private AudioClip fireClip;      // звук лазера
+
     [Header("Shooting")]
     [SerializeField] private GameObject laserPrefab; // Префаб лазера
     [SerializeField] private Transform firePoint; // Точка выстрела (если null, стреляет из центра турели)
@@ -63,6 +67,18 @@ public class TurretController : MonoBehaviour
         {
             float randomSpeed = Random.Range(minLaserSpeed, maxLaserSpeed);
             laserScript.SetSpeed(randomSpeed);
+        }
+
+        // --- Звук выстрела ---
+        if (fireSource != null && fireClip != null)
+        {
+            fireSource.clip = fireClip;
+            fireSource.PlayOneShot(fireClip);
+        }
+        else if (AudioManager.Instance && fireClip != null)
+        {
+            // fallback на глобальный менеджер, если нет своего источника
+            AudioManager.Instance.PlayUiClick(fireClip);
         }
     }
 
