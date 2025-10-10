@@ -6,6 +6,12 @@ using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioClip stepSound;  // звук шага
+    [SerializeField] private float stepVolume = 1f; // громкость (0–1)
+    [SerializeField] private AudioClip deathSound;   // звук смерти
+    [SerializeField] private float deathVolume = 1f; // громкость
+
     [Header("Movement Settings")]
     [SerializeField] private float moveDistance = 1f; // Размер одного блока
     [SerializeField] private float moveSpeed = 10f; // Скорость перемещения
@@ -211,6 +217,10 @@ public class PlayerController : MonoBehaviour
             return; // Не двигаемся, если есть препятствие
         }
 
+        if (AudioManager.Instance && stepSound)
+        {
+            AudioManager.Instance.uiSfxSource.PlayOneShot(stepSound, stepVolume);
+        }
         // Сохраняем начальную позицию и сбрасываем прогресс
         startPosition = transform.position;
         moveProgress = 0f;
@@ -304,6 +314,11 @@ public class PlayerController : MonoBehaviour
         if (!hasGround || transform.position.y < fallThreshold)
         {
             Debug.Log("Игрок упал! Перезагрузка через " + reloadDelay + " сек...");
+
+            if (AudioManager.Instance && deathSound)
+            {
+                AudioManager.Instance.uiSfxSource.PlayOneShot(deathSound, deathVolume);
+            }
             isFalling = true;
             StartCoroutine(ReloadSceneAfterDelay());
         }
@@ -341,4 +356,6 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawRay(transform.position, Vector3.down * groundCheckDistance);
     }
+
+
 }
