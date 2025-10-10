@@ -34,6 +34,12 @@ public class LaserProjectile : MonoBehaviour
     // Обработка столкновения (вызывается из дочернего объекта)
     public void OnChildCollision(Collider other)
     {
+        // Игнорируем столкновение с турелями
+        if (other.CompareTag("Turret"))
+        {
+            return;
+        }
+
         // Проверяем столкновение с игроком
         if (other.CompareTag("Player"))
         {
