@@ -126,7 +126,7 @@ MonoBehaviour:
   rotateOnMove: 1
   rotationSpeed: 3000
   rotateBeforeMove: 0
-  jumpOnMove: 1
+  jumpOnMove: 0
   jumpHeight: 0.3
   jumpCurve:
     serializedVersion: 2
@@ -161,6 +161,7 @@ MonoBehaviour:
   reloadDelay: 1
   minSwipeDistance: 50
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  animator: {fileID: 0}
 --- !u!54 &104659958920969189
 Rigidbody:
   m_ObjectHideFlags: 0

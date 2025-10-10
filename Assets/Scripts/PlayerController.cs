@@ -39,6 +39,12 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionAsset inputActions;
 
+    // [ANIM] --- ссылки и хэши аниматора
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+    private int isMovingHash;
+    private int isFallingHash;
+
     private InputAction moveAction;
     private Vector3 targetPosition;
     private Vector3 startPosition;
@@ -55,6 +61,14 @@ public class PlayerController : MonoBehaviour
     private bool isSwiping = false;
 
     private PauseUIController pauseController;
+
+    // [ANIM] Инициализация аниматора и хэшей
+    void Awake()
+    {
+        if (!animator) animator = GetComponentInChildren<Animator>();
+        isMovingHash = Animator.StringToHash("IsMoving");
+        isFallingHash = Animator.StringToHash("IsFalling");
+    }
 
     void OnEnable()
     {
@@ -241,6 +255,9 @@ public class PlayerController : MonoBehaviour
 
         // Сразу начинаем движение
         isMoving = true;
+
+        // [ANIM] Включаем «идём»
+        if (animator) animator.SetBool(isMovingHash, true);
     }
 
     void RotateToTarget()
@@ -259,6 +276,9 @@ public class PlayerController : MonoBehaviour
             moveProgress = 0f;
 
             isMoving = true; // Начинаем движение после завершения поворота
+
+            // [ANIM] Включаем «идём» после доворота
+            if (animator) animator.SetBool(isMovingHash, true);
         }
     }
 
@@ -299,6 +319,9 @@ public class PlayerController : MonoBehaviour
             transform.position = targetPosition;
             transform.position = new Vector3(transform.position.x, startY, transform.position.z);
             isMoving = false;
+
+            // [ANIM] Остановились — выключаем «идём»
+            if (animator) animator.SetBool(isMovingHash, false);
         }
     }
 
@@ -319,7 +342,16 @@ public class PlayerController : MonoBehaviour
             {
                 AudioManager.Instance.uiSfxSource.PlayOneShot(deathSound, deathVolume);
             }
+
             isFalling = true;
+
+            // [ANIM] Включаем анимацию падения и гарантированно выключаем «идём»
+            if (animator)
+            {
+                animator.SetBool(isMovingHash, false);
+                animator.SetBool(isFallingHash, true);
+            }
+
             StartCoroutine(ReloadSceneAfterDelay());
         }
     }
