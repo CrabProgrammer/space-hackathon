@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float checkRadius = 0.4f; // Радиус проверки препятствий
     [SerializeField] private float groundCheckDistance = 1f; // Расстояние проверки земли вниз
     [SerializeField] private float fallThreshold = -5f; // На какой высоте считаем что упали
+    [SerializeField] private float reloadDelay = 1f; // Задержка перед перезагрузкой (секунды)
 
     [Header("Swipe Settings")]
     [SerializeField] private float minSwipeDistance = 50f; // Минимальное расстояние для распознавания свайпа (в пикселях)
@@ -41,6 +42,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 lastMoveInput;
     private float moveProgress = 0f; // Прогресс движения от 0 до 1
     private float startY; // Начальная высота
+    private bool isFalling = false; // Флаг падения
 
     // Для обработки свайпов
     private Vector2 startTouchPosition;
@@ -79,6 +81,7 @@ public class PlayerController : MonoBehaviour
         startPosition = transform.position;
         targetRotation = transform.rotation;
         startY = transform.position.y;
+        moveProgress = 1f; // Ensure no jump animation on start
     }
 
     void Update()
@@ -93,11 +96,9 @@ public class PlayerController : MonoBehaviour
         {
             MoveToTarget();
         }
-        else
-        {
-            // Проверяем, не упали ли мы
-            CheckForFall();
-        }
+
+        // Всегда проверяем, не упали ли мы (даже во время движения)
+        CheckForFall();
     }
 
     // Обработка клавиатурного ввода через Input System
@@ -197,13 +198,6 @@ public class PlayerController : MonoBehaviour
             return; // Не двигаемся, если есть препятствие
         }
 
-        // Проверяем, есть ли земля в целевой позиции
-        if (!Physics.Raycast(potentialPosition + Vector3.up * 0.5f, Vector3.down, groundCheckDistance))
-        {
-            Debug.Log("Движение заблокировано: нет земли");
-            return; // Не двигаемся, если нет земли
-        }
-
         // Сохраняем начальную позицию и сбрасываем прогресс
         startPosition = transform.position;
         moveProgress = 0f;
@@ -288,20 +282,27 @@ public class PlayerController : MonoBehaviour
     // Проверка падения
     void CheckForFall()
     {
+        if (isFalling) return; // Уже падаем, не проверяем снова
+
         // Проверяем, есть ли земля под персонажем
         bool hasGround = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance);
 
-        // Если нет земли или упали ниже порога - перезагружаем сцену
+        // Если нет земли или упали ниже порога - запускаем процесс перезагрузки
         if (!hasGround || transform.position.y < fallThreshold)
         {
-            Debug.Log("Игрок упал! Перезагрузка сцены...");
-            ReloadScene();
+            Debug.Log("Игрок упал! Перезагрузка через " + reloadDelay + " сек...");
+            isFalling = true;
+            StartCoroutine(ReloadSceneAfterDelay());
         }
     }
 
-    // Перезагрузка сцены
-    void ReloadScene()
+    // Корутина для перезагрузки с задержкой
+    System.Collections.IEnumerator ReloadSceneAfterDelay()
     {
+        // Ждём заданное время
+        yield return new WaitForSeconds(reloadDelay);
+
+        // Перезагружаем сцену
         Scene currentScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currentScene.name);
     }

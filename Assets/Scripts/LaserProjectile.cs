@@ -8,8 +8,10 @@ public class LaserProjectile : MonoBehaviour
 
     [Header("Lifetime")]
     [SerializeField] private float lifetime = 5f; // Время жизни лазера (секунды)
+    [SerializeField] private float reloadDelay = 1f; // Задержка перед перезагрузкой при попадании
 
     private float spawnTime;
+    private bool isReloading = false;
 
     // Установить скорость лазера (вызывается турелью)
     public void SetSpeed(float newSpeed)
@@ -43,13 +45,27 @@ public class LaserProjectile : MonoBehaviour
         // Проверяем столкновение с игроком
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Лазер попал в игрока! Перезагрузка сцены...");
-            ReloadScene();
+            if (!isReloading)
+            {
+                Debug.Log("Лазер попал в игрока! Перезагрузка через " + reloadDelay + " сек...");
+                isReloading = true;
+                StartCoroutine(ReloadSceneAfterDelay());
+            }
             return;
         }
 
         // Уничтожаем лазер при любом столкновении
         Destroy(gameObject);
+    }
+
+    // Корутина для перезагрузки с задержкой
+    System.Collections.IEnumerator ReloadSceneAfterDelay()
+    {
+        // Ждём заданное время
+        yield return new WaitForSeconds(reloadDelay);
+
+        // Перезагружаем сцену
+        ReloadScene();
     }
 
     void Update()
