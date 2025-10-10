@@ -123,9 +123,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c3f23d2c9867b48af80250e3a866ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretController
-  muzzleEffect: {fileID: 0}
+  fireSource: {fileID: 0}
   fireClip: {fileID: 8300000, guid: 228c7fa49f109b04f902b8359a90ed7f, type: 3}
-  fireVolume: 1
   laserPrefab: {fileID: 838086233115253977, guid: 00354ee17aa98f84986246bdb596e4db, type: 3}
   firePoint: {fileID: 0}
   spawnOffset: {x: 0, y: 0.2, z: 0.5}
@@ -165,7 +164,7 @@ AudioSource:
   m_GameObject: {fileID: 3298449308603644735}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 2049558326366743774, guid: 3ce81135cf7ed844ebfe676e3f78e8a3, type: 2}
+  OutputAudioMixerGroup: {fileID: -4639387679896113150, guid: 3ce81135cf7ed844ebfe676e3f78e8a3, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -177,8 +176,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 5
-  MaxDistance: 25
+  MinDistance: 3
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

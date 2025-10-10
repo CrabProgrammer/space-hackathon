@@ -22,6 +22,29 @@ public class TurretController : MonoBehaviour
     [SerializeField] private float maxLaserSpeed = 15f; // Максимальная скорость лазера
 
     private float nextFireTime;
+    void Awake()
+    {
+        // Если не назначили в инспекторе — создадим
+        if (fireSource == null)
+        {
+            var host = firePoint ? firePoint : transform;
+            var go = new GameObject("FireAudio");
+            go.transform.SetParent(host);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            fireSource = go.AddComponent<AudioSource>();
+        }
+
+        // Критично для 3D
+        fireSource.playOnAwake = false;
+        fireSource.loop = false;
+        fireSource.spatialBlend = 1f;       // 3D
+        fireSource.dopplerLevel = 0f;       // чтобы не «пищало» при движении
+        fireSource.minDistance = 5f;       // подстрой по сцене
+        fireSource.maxDistance = 30f;      // до какой дистанции слышно
+        fireSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        // fireSource.outputAudioMixerGroup = ... (SFX-группа в твоём микшере, если нужно)
+    }
 
     void Start()
     {
@@ -72,13 +95,12 @@ public class TurretController : MonoBehaviour
         // --- Звук выстрела ---
         if (fireSource != null && fireClip != null)
         {
-            fireSource.clip = fireClip;
+            fireSource.pitch = Random.Range(0.96f, 1.04f); // немного разнообразия
             fireSource.PlayOneShot(fireClip);
         }
-        else if (AudioManager.Instance && fireClip != null)
+        else
         {
-            // fallback на глобальный менеджер, если нет своего источника
-            AudioManager.Instance.PlayUiClick(fireClip);
+            Debug.LogWarning($"[{name}] Нет fireSource или fireClip — 3D-дистанция работать не будет.");
         }
     }
 
