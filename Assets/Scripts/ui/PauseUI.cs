@@ -16,6 +16,7 @@ public class PauseUIController : MonoBehaviour
     public Button restart_btn;
     public Button options_btn;
     public Button exit_btn;
+    public Button back_btn;
 
     [Header("Scenes")]
     public string mainMenuScene = "MainMenu";     // куда уйдём по Exit
@@ -36,6 +37,7 @@ public class PauseUIController : MonoBehaviour
         // Стартовое состояние
         if (panelRoot) panelRoot.SetActive(false);
         if (optionsRoot) optionsRoot.SetActive(false);
+        if (back_btn) back_btn.onClick.AddListener(CloseOptions);
 
         // Привязка кнопок
         if (openUIButton) openUIButton.onClick.AddListener(OpenPause);
@@ -83,13 +85,34 @@ public class PauseUIController : MonoBehaviour
             pauseAction.Disable();
         }
     }
+    public void CloseOptions()
+    {
+        if (!optionsRoot) return;
 
+        // Закрываем окно опций
+        optionsRoot.SetActive(false);
+
+        // Показываем меню паузы обратно
+        if (panelRoot) panelRoot.SetActive(true);
+
+        // Проигрываем звук клика, если нужно
+        if (AudioManager.Instance)
+            AudioManager.Instance.PlayUiClick(click);
+    }
     private void OnPausePerformed(InputAction.CallbackContext context)
     {
-        // Esc — открыть/закрыть
-        if (!IsPaused) OpenPause();
-        else if (optionsRoot && optionsRoot.activeSelf) ToggleOptions(); // закрыть опции
-        else Resume();
+        if (!IsPaused)
+        {
+            OpenPause();
+        }
+        else if (optionsRoot && optionsRoot.activeSelf)
+        {
+            CloseOptions(); // вместо ToggleOptions()
+        }
+        else
+        {
+            Resume();
+        }
     }
 
     // ---------- API ----------
