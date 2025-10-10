@@ -70,5 +70,11 @@ public class MainMenu : MonoBehaviour
         else
             SceneManager.LoadScene(gameSceneName);
     }
-    
+
+    public void OnCreditsTap()
+    {
+        panelCredits.SetActive(false);
+        panelMain.SetActive(true);
+    }
+
 }
