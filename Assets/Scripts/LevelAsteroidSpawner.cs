@@ -116,8 +116,6 @@ public class LevelAsteroidSpawner : MonoBehaviour
 
             CreateAsteroidGenerator(position, direction, side == 0 ? "Left" : "Right", row);
         }
-
-        Debug.Log($"Создано {spawnedGenerators.Count} генераторов астероидов");
     }
 
     /// <summary>
@@ -162,10 +160,6 @@ public class LevelAsteroidSpawner : MonoBehaviour
 
         spawnedGenerators.Add(generatorObj);
 
-        if (showDebugGizmos)
-        {
-            Debug.Log($"LevelAsteroidSpawner: Создан генератор {generatorObj.name} на позиции {position}, направление: {moveDirection}");
-        }
     }
 
     /// <summary>
@@ -179,10 +173,6 @@ public class LevelAsteroidSpawner : MonoBehaviour
         if (field != null)
         {
             field.SetValue(generator, value);
-        }
-        else
-        {
-            Debug.LogWarning($"LevelAsteroidSpawner: Поле '{fieldName}' не найдено в AsteroidGenerator");
         }
     }
 

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -66,15 +65,29 @@ public class LevelManager : MonoBehaviour
 
         // Генерируем начальные уровни
         GenerateInitialLevels();
+
+        // Запускаем корутину для управления уровнями
+        StartCoroutine(LevelManagementCoroutine());
     }
 
-    private void Update()
+    /// <summary>
+    /// Корутина для периодической проверки спавна и очистки уровней.
+    /// Вызывается 5 раз в секунду вместо каждого кадра для оптимизации.
+    /// </summary>
+    private System.Collections.IEnumerator LevelManagementCoroutine()
     {
-        // Проверяем нужно ли создать новый уровень
-        CheckAndSpawnNewLevel();
+        WaitForSeconds delay = new WaitForSeconds(0.2f); // Кэшируем для избежания GC
 
-        // Удаляем старые уровни вне зоны видимости
-        CleanupOldLevels();
+        while (true)
+        {
+            // Проверяем нужно ли создать новый уровень
+            CheckAndSpawnNewLevel();
+
+            // Удаляем старые уровни вне зоны видимости
+            CleanupOldLevels();
+
+            yield return delay;
+        }
     }
 
     /// <summary>
@@ -88,7 +101,6 @@ public class LevelManager : MonoBehaviour
 
         if (allPrefabs.Length == 0)
         {
-            Debug.LogWarning("LevelManager: Не найдено префабов уровней в Resources/Prefabs/LevelPrefab. Убедитесь, что папка существует в Resources.");
             return;
         }
 
@@ -97,8 +109,6 @@ public class LevelManager : MonoBehaviour
             if (prefab.name == "StartZonePrefab")
             {
                 startZonePrefab = prefab;
-                if (showDebugInfo)
-                    Debug.Log($"LevelManager: Загружен стартовый уровень - {prefab.name}");
             }
             else
             {
@@ -114,28 +124,6 @@ public class LevelManager : MonoBehaviour
                     levelsByCategory[category] = new List<LevelInfo>();
                 }
                 levelsByCategory[category].Add(levelInfo);
-
-                if (showDebugInfo)
-                    Debug.Log($"LevelManager: Загружен уровень - {prefab.name} (Категория: {category})");
-            }
-        }
-
-        if (startZonePrefab == null)
-        {
-            Debug.LogError("LevelManager: StartZonePrefab не найден!");
-        }
-
-        if (levelInfos.Count == 0)
-        {
-            Debug.LogError("LevelManager: Не найдено префабов уровней (кроме стартового)!");
-        }
-
-        if (showDebugInfo)
-        {
-            Debug.Log($"LevelManager: Всего загружено {levelInfos.Count} уровней в {levelsByCategory.Count} категориях:");
-            foreach (var kvp in levelsByCategory)
-            {
-                Debug.Log($"  - {kvp.Key}: {kvp.Value.Count} уровней");
             }
         }
     }
@@ -164,7 +152,6 @@ public class LevelManager : MonoBehaviour
     {
         if (startZonePrefab == null || levelInfos.Count == 0)
         {
-            Debug.LogError("LevelManager: Невозможно сгенерировать уровни - префабы не загружены!");
             return;
         }
 
@@ -182,11 +169,6 @@ public class LevelManager : MonoBehaviour
                 nextLevelZPosition += levelLength;
             }
         }
-
-        if (showDebugInfo)
-        {
-            Debug.Log($"LevelManager: Сгенерировано {activeLevels.Count} уровней на старте. Дальше уровни будут генерироваться бесконечно.");
-        }
     }
 
     /// <summary>
@@ -199,12 +181,6 @@ public class LevelManager : MonoBehaviour
 
         // Проверяем расстояние до следующей точки спавна относительно ИГРОКА
         float playerZ = player.position.z;
-        float distanceToNextLevel = nextLevelZPosition - playerZ;
-
-        if (showDebugInfo && Time.frameCount % 60 == 0) // Логируем каждую секунду (примерно)
-        {
-            Debug.Log($"LevelManager Debug: Игрок Z={playerZ:F1}, Следующий уровень на Z={nextLevelZPosition:F1}, Расстояние={distanceToNextLevel:F1}, Порог спавна={spawnDistanceAhead}, Активных уровней={activeLevels.Count}");
-        }
 
         // Генерируем уровни в цикле, пока игрок достаточно близко
         // Это гарантирует что даже при быстром движении уровни успеют создаться
@@ -220,11 +196,6 @@ public class LevelManager : MonoBehaviour
                 SpawnLevel(levelInfo.prefab, nextLevelZPosition);
                 nextLevelZPosition += levelLength;
                 spawnedCount++;
-
-                if (showDebugInfo)
-                {
-                    Debug.Log($"LevelManager: Создан новый уровень #{spawnedCount} ({levelInfo.category})! Следующий будет на позиции Z={nextLevelZPosition}, Активных уровней={activeLevels.Count}");
-                }
             }
         }
     }
@@ -249,11 +220,6 @@ public class LevelManager : MonoBehaviour
                 // Если уровень полностью позади игрока на достаточном расстоянии - удаляем
                 if (levelEndZ < playerZ - deleteDistanceBehind)
                 {
-                    if (showDebugInfo)
-                    {
-                        Debug.Log($"LevelManager: Удален уровень {activeLevels[i].name} на позиции Z={levelZ}. Игрок на Z={playerZ:F1}. Активных уровней осталось: {activeLevels.Count - 1}");
-                    }
-
                     Destroy(activeLevels[i]);
                     activeLevels.RemoveAt(i);
                 }
@@ -278,10 +244,6 @@ public class LevelManager : MonoBehaviour
         {
             if (existingLevel != null && Mathf.Approximately(existingLevel.transform.position.z, zPosition))
             {
-                if (showDebugInfo)
-                {
-                    Debug.LogWarning($"LevelManager: Уровень на позиции Z={zPosition} уже существует! Пропускаем спавн.");
-                }
                 return;
             }
         }
@@ -290,16 +252,15 @@ public class LevelManager : MonoBehaviour
         GameObject level = Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
         level.name = $"{prefab.name}_Z{zPosition:F0}";
         activeLevels.Add(level);
-
-        if (showDebugInfo)
-        {
-            Debug.Log($"LevelManager: Создан уровень {level.name} на позиции Z={zPosition}. Всего активных уровней: {activeLevels.Count}");
-        }
     }
+
+    // Кэшированный список для избежания GC аллокаций при фильтрации
+    private List<LevelInfo> cachedAvailableLevels = new List<LevelInfo>();
 
     /// <summary>
     /// Возвращает случайный LevelInfo с учётом ограничений по категориям.
     /// Не допускает более maxConsecutiveSameCategory уровней одной категории подряд.
+    /// Оптимизирован: убраны LINQ операции, используется кэшированный список.
     /// </summary>
     private LevelInfo GetRandomLevelInfo()
     {
@@ -309,39 +270,57 @@ public class LevelManager : MonoBehaviour
         string forbiddenCategory = null;
         if (recentCategories.Count >= maxConsecutiveSameCategory)
         {
-            // Проверяем, все ли последние N категорий одинаковые
-            string firstCategory = recentCategories.First();
-            if (recentCategories.All(cat => cat == firstCategory))
+            // Проверяем, все ли последние N категорий одинаковые (без LINQ)
+            string firstCategory = null;
+            bool allSame = true;
+
+            foreach (string cat in recentCategories)
+            {
+                if (firstCategory == null)
+                {
+                    firstCategory = cat;
+                }
+                else if (cat != firstCategory)
+                {
+                    allSame = false;
+                    break;
+                }
+            }
+
+            if (allSame)
             {
                 forbiddenCategory = firstCategory;
             }
         }
 
-        // Фильтруем доступные уровни
-        List<LevelInfo> availableLevels;
+        // Фильтруем доступные уровни (без LINQ)
+        cachedAvailableLevels.Clear();
+
         if (forbiddenCategory != null)
         {
-            availableLevels = levelInfos.Where(info => info.category != forbiddenCategory).ToList();
+            // Ручная фильтрация вместо Where().ToList()
+            for (int i = 0; i < levelInfos.Count; i++)
+            {
+                if (levelInfos[i].category != forbiddenCategory)
+                {
+                    cachedAvailableLevels.Add(levelInfos[i]);
+                }
+            }
 
-            if (availableLevels.Count == 0)
+            if (cachedAvailableLevels.Count == 0)
             {
                 // Если все уровни из запрещённой категории, всё равно берём из неё
-                Debug.LogWarning($"LevelManager: Все уровни из категории {forbiddenCategory}, игнорируем ограничение.");
-                availableLevels = levelInfos;
-            }
-            else if (showDebugInfo)
-            {
-                Debug.Log($"LevelManager: Категория '{forbiddenCategory}' временно заблокирована (достигнут лимит {maxConsecutiveSameCategory} подряд)");
+                cachedAvailableLevels.AddRange(levelInfos);
             }
         }
         else
         {
-            availableLevels = levelInfos;
+            cachedAvailableLevels.AddRange(levelInfos);
         }
 
         // Выбираем случайный уровень из доступных
-        int randomIndex = Random.Range(0, availableLevels.Count);
-        LevelInfo selectedLevel = availableLevels[randomIndex];
+        int randomIndex = Random.Range(0, cachedAvailableLevels.Count);
+        LevelInfo selectedLevel = cachedAvailableLevels[randomIndex];
 
         // Обновляем историю категорий
         recentCategories.Enqueue(selectedLevel.category);

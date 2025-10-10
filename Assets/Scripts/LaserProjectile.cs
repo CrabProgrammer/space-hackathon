@@ -23,18 +23,23 @@ public class LaserProjectile : MonoBehaviour
     {
         spawnTime = Time.time;
 
+        // ОПТИМИЗАЦИЯ: Используем TryGetComponent для более быстрой проверки
         // Находим все коллайдеры в дочерних объектах и на самом объекте
         Collider[] childColliders = GetComponentsInChildren<Collider>(true);
 
         foreach (Collider col in childColliders)
         {
-            // Проверяем, есть ли уже forwarder
-            LaserCollisionForwarder existingForwarder = col.GetComponent<LaserCollisionForwarder>();
-            if (existingForwarder == null)
+            // TryGetComponent быстрее чем GetComponent + null check
+            if (!col.TryGetComponent<LaserCollisionForwarder>(out var existingForwarder))
             {
                 // Добавляем компонент-передатчик столкновений
                 LaserCollisionForwarder forwarder = col.gameObject.AddComponent<LaserCollisionForwarder>();
                 forwarder.parentLaser = this;
+            }
+            else
+            {
+                // Обновляем ссылку на родительский лазер если forwarder уже есть
+                existingForwarder.parentLaser = this;
             }
         }
     }
@@ -55,6 +60,17 @@ public class LaserProjectile : MonoBehaviour
             {
                 Debug.Log("Игрок получил урон от лазера!");
                 isReloading = true;
+
+                // Включаем анимацию смерти у игрока
+                Animator playerAnimator = other.GetComponentInChildren<Animator>();
+                if (playerAnimator != null)
+                {
+                    int isMovingHash = Animator.StringToHash("IsMoving");
+                    int isFallingHash = Animator.StringToHash("IsFalling");
+                    playerAnimator.SetBool(isMovingHash, false);
+                    playerAnimator.SetBool(isFallingHash, true);
+                }
+
                 StartCoroutine(ReloadSceneAfterDelay());
             }
             return;
