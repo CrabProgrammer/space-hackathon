@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.SceneManagement;
@@ -48,6 +48,8 @@ public class PlayerController : MonoBehaviour
     private Vector2 startTouchPosition;
     private bool isSwiping = false;
 
+    private PauseUIController pauseController;
+
     void OnEnable()
     {
         // Включаем Enhanced Touch
@@ -77,6 +79,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        pauseController = FindObjectOfType<PauseUIController>();
         targetPosition = transform.position;
         startPosition = transform.position;
         targetRotation = transform.rotation;
@@ -86,6 +89,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (pauseController != null && pauseController.IsInputBlocked())
+            return;
+
         HandleTouchInput();
 
         if (isRotating)

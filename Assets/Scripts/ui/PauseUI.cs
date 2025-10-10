@@ -29,6 +29,8 @@ public class PauseUIController : MonoBehaviour
     [SerializeField] private InputActionAsset inputActions;
 
     private InputAction pauseAction;
+    private bool inputBlockedThisFrame;
+
 
     public bool IsPaused { get; private set; }
     public void __TestLog() { Debug.Log("[PauseUI] click"); }
@@ -143,10 +145,20 @@ public class PauseUIController : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        // При использовании нового Input System сброс не требуется
-        // Input.ResetInputAxes(); - старый Input System
-    }
+        // Блокируем игровой ввод на один кадр
+        StartCoroutine(BlockInputForOneFrame());
 
+        IEnumerator BlockInputForOneFrame()
+        {
+            inputBlockedThisFrame = true;
+            yield return null; // ждём один кадр после снятия паузы
+            inputBlockedThisFrame = false;
+        }
+    }
+    public bool IsInputBlocked()
+    {
+        return inputBlockedThisFrame || IsPaused;
+    }
 
     public void ToggleOptions()
     {
