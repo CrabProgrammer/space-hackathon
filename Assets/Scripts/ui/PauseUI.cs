@@ -9,7 +9,6 @@ public class PauseUIController : MonoBehaviour
     [Header("Roots")]
     public GameObject panelRoot;     // окно паузы (панель с кнопками)
     public GameObject optionsRoot;   // подменю Options (можно оставить пустым)
-    public GameObject deathRoot;     // окно смерти (death_window)
 
     [Header("Buttons")]
     public Button openUIButton;      // твоя кнопка, что открывает паузу
@@ -40,7 +39,6 @@ public class PauseUIController : MonoBehaviour
         // Стартовое состояние
         if (panelRoot) panelRoot.SetActive(false);
         if (optionsRoot) optionsRoot.SetActive(false);
-        if (deathRoot) deathRoot.SetActive(false);
         if (back_btn) back_btn.onClick.AddListener(CloseOptions);
 
         // Привязка кнопок
@@ -160,23 +158,6 @@ public class PauseUIController : MonoBehaviour
     public bool IsInputBlocked()
     {
         return inputBlockedThisFrame || IsPaused;
-    }
-
-    /// <summary>
-    /// Показывает окно смерти вместо перезагрузки сцены
-    /// </summary>
-    public void ShowDeathWindow()
-    {
-        IsPaused = true;
-        Time.timeScale = 0f;
-        AudioListener.pause = false; // чтобы звуки UI работали
-
-        // Скрываем окна паузы и опций
-        if (panelRoot) panelRoot.SetActive(false);
-        if (optionsRoot) optionsRoot.SetActive(false);
-
-        // Показываем окно смерти
-        if (deathRoot) deathRoot.SetActive(true);
     }
 
     public void ToggleOptions()
