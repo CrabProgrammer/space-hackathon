@@ -1074,7 +1074,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4561005029025835313}
-  - component: {fileID: 7139424642627155574}
   m_Layer: 0
   m_Name: LabyrinthZone2
   m_TagString: Untagged
@@ -1102,27 +1101,6 @@ Transform:
   - {fileID: 5037270172342197487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7139424642627155574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5136125536334486341}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dc55bdef5056c443b172a66c0eb410f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CorridorTurretSpawner
-  corridorWidth: 9
-  corridorLength: 8
-  cellSize: 1
-  turretPrefab: {fileID: 3298449308603644735, guid: 4550fa9f99ba38b44ab0b9405e28ed7f, type: 3}
-  minTurrets: 4
-  turretSpawnChance: 0.6
-  turretOffset: {x: 0, y: 0.5, z: 0}
-  spawnOnStart: 1
-  clearOnSpawn: 1
 --- !u!1 &6639302326633578666
 GameObject:
   m_ObjectHideFlags: 0
