@@ -1076,6 +1076,7 @@ GameObject:
   - component: {fileID: 3085930667567019392}
   - component: {fileID: 4135237123179926277}
   - component: {fileID: 4371791148973897219}
+  - component: {fileID: 5310647337815982004}
   m_Layer: 0
   m_Name: RobotZone
   m_TagString: Untagged
@@ -1142,3 +1143,16 @@ MonoBehaviour:
   triggerSize: {x: 9, y: 3, z: 1}
   spawnOnStart: 1
   clearOnSpawn: 1
+--- !u!114 &5310647337815982004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5637897460752979470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90655f4b84591e84dbd6a8dff9e0935b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
+  category: 3

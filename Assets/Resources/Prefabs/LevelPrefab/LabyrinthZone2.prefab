@@ -1786,6 +1786,7 @@ GameObject:
   - component: {fileID: 4561005029025835313}
   - component: {fileID: 4783360920555675226}
   - component: {fileID: 6387265163651971902}
+  - component: {fileID: 2348039752361252618}
   m_Layer: 0
   m_Name: LabyrinthZone2
   m_TagString: Untagged
@@ -1841,6 +1842,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
   category: 1
+--- !u!114 &2348039752361252618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5136125536334486341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41b8845374eafc54a8a4b6eb3f82ab60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelAsteroidSpawner
+  levelLength: 8
+  levelWidth: 9
+  cellSize: 1
+  minGenerators: 1
+  generatorSpawnChance: 0.3
+  spawnOffsetFromEdge: 15
+  spawnHeightOffset: 1.5
+  asteroidPrefab: {fileID: 0}
+  asteroidMaterial: {fileID: 0}
+  asteroidColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  minAsteroidSpeed: 2
+  maxAsteroidSpeed: 4
+  minSpawnInterval: 5
+  maxSpawnInterval: 10
+  showDebugGizmos: 1
+  spawnOnStart: 1
 --- !u!1 &6639302326633578666
 GameObject:
   m_ObjectHideFlags: 0
