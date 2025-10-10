@@ -364,6 +364,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1937225823411244888}
+  - component: {fileID: 5851763841777885129}
   m_Layer: 0
   m_Name: LabyrinthZone1
   m_TagString: Untagged
@@ -392,6 +393,19 @@ Transform:
   - {fileID: 4877907278992464273}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5851763841777885129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3874990580386184763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90655f4b84591e84dbd6a8dff9e0935b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
+  category: 1
 --- !u!1 &4360408240947015843
 GameObject:
   m_ObjectHideFlags: 0
@@ -1867,8 +1881,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5136125536334486341, guid: aa4bb66996a3c664f978eea8eb37814a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1386245473427555669}
   m_SourcePrefab: {fileID: 100100000, guid: aa4bb66996a3c664f978eea8eb37814a, type: 3}
+--- !u!1 &4304616392839015397 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5136125536334486341, guid: aa4bb66996a3c664f978eea8eb37814a, type: 3}
+  m_PrefabInstance: {fileID: 9005579931517300896}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1386245473427555669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4304616392839015397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90655f4b84591e84dbd6a8dff9e0935b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
+  category: 1
 --- !u!4 &4877907278992464273 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4561005029025835313, guid: aa4bb66996a3c664f978eea8eb37814a, type: 3}
