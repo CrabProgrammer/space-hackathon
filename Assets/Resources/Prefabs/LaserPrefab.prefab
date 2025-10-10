@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaserProjectile
   speed: 15
   lifetime: 5
+  reloadDelay: 1
 --- !u!1 &3015072343527173541
 GameObject:
   m_ObjectHideFlags: 0
