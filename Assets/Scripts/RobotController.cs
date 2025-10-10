@@ -1,0 +1,225 @@
+using UnityEngine;
+
+public class RobotController : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    [SerializeField] private float moveDistance = 1f; // Размер одного шага
+    [SerializeField] private float moveSpeed = 5f; // Скорость перемещения
+    [SerializeField] private float moveDelay = 0.5f; // Задержка между шагами
+
+    [Header("Rotation Settings")]
+    [SerializeField] private float rotationSpeed = 360f; // Скорость поворота
+
+    [Header("Collision Detection")]
+    [SerializeField] private LayerMask obstacleLayer;
+    [SerializeField] private float checkRadius = 0.4f;
+    [SerializeField] private float groundCheckDistance = 1f;
+
+    // Состояние движения
+    private enum MovementPhase { HorizontalMovement, Turning, VerticalMovement, Stuck }
+    private MovementPhase currentPhase = MovementPhase.HorizontalMovement;
+
+    private Vector3 initialDirection; // Направление к центру коридора
+    private int stepsToCenter; // Количество шагов до центра
+    private int stepsTaken = 0;
+
+    private Vector3 targetPosition;
+    private Vector3 startPosition;
+    private Quaternion targetRotation;
+    private bool isMoving = false;
+    private bool isRotating = false;
+    private float moveProgress = 0f;
+    private float startY;
+    private float nextMoveTime = 0f;
+
+    private bool isActivated = false; // Робот активирован игроком
+
+    public void Initialize(Vector3 direction, int steps)
+    {
+        initialDirection = direction;
+        stepsToCenter = steps;
+        targetRotation = transform.rotation;
+        startY = transform.position.y;
+        moveProgress = 1f;
+        isActivated = false; // Робот не активирован при спавне
+    }
+
+    // Активировать робота (вызывается триггером)
+    public void Activate()
+    {
+        if (!isActivated)
+        {
+            isActivated = true;
+            nextMoveTime = Time.time + moveDelay;
+            Debug.Log($"Робот активирован на позиции {transform.position}");
+        }
+    }
+
+    void Start()
+    {
+        targetPosition = transform.position;
+        startPosition = transform.position;
+        startY = transform.position.y;
+        moveProgress = 1f;
+    }
+
+    void Update()
+    {
+        // Если робот не активирован, не двигаемся
+        if (!isActivated)
+        {
+            return;
+        }
+
+        // Обработка поворота
+        if (isRotating)
+        {
+            RotateToTarget();
+            return;
+        }
+
+        // Обработка движения
+        if (isMoving)
+        {
+            MoveToTarget();
+            return;
+        }
+
+        // Проверка падения
+        if (!Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
+        {
+            // Робот упал, уничтожаем его
+            Destroy(gameObject);
+            return;
+        }
+
+        // Логика следующего шага
+        if (Time.time >= nextMoveTime && !isMoving && !isRotating)
+        {
+            switch (currentPhase)
+            {
+                case MovementPhase.HorizontalMovement:
+                    if (stepsTaken < stepsToCenter)
+                    {
+                        TryMoveInDirection(initialDirection);
+                    }
+                    else
+                    {
+                        // Достигли центра, поворачиваемся на юг
+                        currentPhase = MovementPhase.Turning;
+                        StartTurning(Vector3.back); // Юг = -Z
+                    }
+                    break;
+
+                case MovementPhase.Turning:
+                    // Поворот обрабатывается в RotateToTarget
+                    break;
+
+                case MovementPhase.VerticalMovement:
+                    // Идём на юг пока не упадём или не упрёмся
+                    TryMoveInDirection(Vector3.back);
+                    break;
+
+                case MovementPhase.Stuck:
+                    // Робот застрял, уничтожаем его
+                    Destroy(gameObject);
+                    break;
+            }
+        }
+    }
+
+    void TryMoveInDirection(Vector3 direction)
+    {
+        // Проверяем, стоим ли мы на земле
+        if (!Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
+        {
+            // В воздухе, не можем двигаться
+            currentPhase = MovementPhase.Stuck;
+            return;
+        }
+
+        // Вычисляем целевую позицию
+        Vector3 potentialPosition = transform.position + direction * moveDistance;
+
+        // Проверяем препятствие
+        if (Physics.CheckSphere(potentialPosition, checkRadius, obstacleLayer))
+        {
+            // Упёрлись в препятствие
+            currentPhase = MovementPhase.Stuck;
+            return;
+        }
+
+        // Начинаем движение
+        startPosition = transform.position;
+        targetPosition = potentialPosition;
+        moveProgress = 0f;
+        isMoving = true;
+        stepsTaken++;
+    }
+
+    void MoveToTarget()
+    {
+        float distance = moveSpeed * Time.deltaTime;
+        float totalDistance = Vector3.Distance(startPosition, targetPosition);
+
+        if (totalDistance > 0)
+        {
+            moveProgress += distance / totalDistance;
+            moveProgress = Mathf.Clamp01(moveProgress);
+        }
+
+        Vector3 newPosition = Vector3.Lerp(startPosition, targetPosition, moveProgress);
+
+        transform.position = newPosition;
+
+        // Проверяем завершение движения
+        if (moveProgress >= 1f)
+        {
+            transform.position = targetPosition;
+            transform.position = new Vector3(transform.position.x, startY, transform.position.z);
+            isMoving = false;
+            nextMoveTime = Time.time + moveDelay;
+        }
+    }
+
+    void StartTurning(Vector3 direction)
+    {
+        targetRotation = Quaternion.LookRotation(direction);
+
+        // Если поворот незначительный, пропускаем фазу поворота
+        if (Quaternion.Angle(transform.rotation, targetRotation) < 5f)
+        {
+            transform.rotation = targetRotation;
+            currentPhase = MovementPhase.VerticalMovement;
+            nextMoveTime = Time.time + moveDelay;
+        }
+        else
+        {
+            isRotating = true;
+        }
+    }
+
+    void RotateToTarget()
+    {
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+        if (Quaternion.Angle(transform.rotation, targetRotation) < 0.1f)
+        {
+            transform.rotation = targetRotation;
+            isRotating = false;
+            currentPhase = MovementPhase.VerticalMovement;
+            nextMoveTime = Time.time + moveDelay;
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        // Визуализация проверки препятствий
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, checkRadius);
+
+        // Визуализация проверки земли
+        Gizmos.color = Color.green;
+        Gizmos.DrawRay(transform.position, Vector3.down * groundCheckDistance);
+    }
+}
