@@ -27,6 +27,15 @@ public class AsteroidHazard : MonoBehaviour
             {
                 AudioManager.Instance.uiSfxSource.PlayOneShot(deathSound, deathVolume);
             }
+            // Включаем анимацию смерти у игрока
+            Animator playerAnimator = collision.gameObject.GetComponentInChildren<Animator>();
+            if (playerAnimator != null)
+            {
+                int isMovingHash = Animator.StringToHash("IsMoving");
+                int isFallingHash = Animator.StringToHash("IsFalling");
+                playerAnimator.SetBool(isMovingHash, false);
+                playerAnimator.SetBool(isFallingHash, true);
+            }
 
             StartCoroutine(ReloadSceneAfterDelay());
         }

@@ -40,6 +40,11 @@ public class RobotController : MonoBehaviour
 
     private bool isActivated = false; // Робот активирован игроком
 
+    // Кэш для Physics.Raycast - оптимизация
+    private float lastGroundCheckTime = 0f;
+    private const float groundCheckInterval = 0.15f; // Проверяем землю ~6-7 раз в секунду
+    private bool cachedHasGround = true;
+
     public void Initialize(Vector3 direction, int steps)
     {
         initialDirection = direction;
@@ -90,8 +95,14 @@ public class RobotController : MonoBehaviour
             return;
         }
 
-        // Проверка падения
-        if (!Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
+        // Проверка падения (оптимизирована: кэш с интервалом)
+        if (Time.time - lastGroundCheckTime >= groundCheckInterval)
+        {
+            cachedHasGround = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance);
+            lastGroundCheckTime = Time.time;
+        }
+
+        if (!cachedHasGround)
         {
             // Робот упал, уничтожаем его
             Destroy(gameObject);
@@ -235,6 +246,16 @@ public class RobotController : MonoBehaviour
         {
             hasKilledPlayer = true;
             Debug.Log("Игрок получил урон от робота!");
+            // Включаем анимацию смерти у игрока
+            Animator playerAnimator = other.GetComponentInChildren<Animator>();
+            if (playerAnimator != null)
+            {
+                int isMovingHash = Animator.StringToHash("IsMoving");
+                int isFallingHash = Animator.StringToHash("IsFalling");
+                playerAnimator.SetBool(isMovingHash, false);
+                playerAnimator.SetBool(isFallingHash, true);
+            }
+
             StartCoroutine(ReloadSceneAfterDelay());
         }
     }
