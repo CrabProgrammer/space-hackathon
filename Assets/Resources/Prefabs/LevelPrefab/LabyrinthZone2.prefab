@@ -1861,7 +1861,11 @@ MonoBehaviour:
   generatorSpawnChance: 0.3
   spawnOffsetFromEdge: 15
   spawnHeightOffset: 1.5
-  asteroidPrefab: {fileID: 0}
+  asteroidPrefabs:
+  - {fileID: 1210513318216651991, guid: 0623d12a54c7e174faf3c0a7e232599e, type: 3}
+  - {fileID: 7238598020678107788, guid: d6276ac45f1b70640aea32ee087d9cd9, type: 3}
+  minAsteroidScale: 0.5
+  maxAsteroidScale: 1.5
   asteroidMaterial: {fileID: 0}
   asteroidColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   minAsteroidSpeed: 2

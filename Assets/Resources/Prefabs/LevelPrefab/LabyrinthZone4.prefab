@@ -2913,18 +2913,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelAsteroidSpawner
   levelLength: 8
   levelWidth: 9
-  minGeneratorsPerSide: 2
-  maxGeneratorsPerSide: 4
+  cellSize: 1
+  minGenerators: 1
+  generatorSpawnChance: 0.3
   spawnOffsetFromEdge: 15
-  spawnHeight: 0.5
-  asteroidPrefab: {fileID: 0}
+  spawnHeightOffset: 1.5
+  asteroidPrefabs:
+  - {fileID: 1210513318216651991, guid: 0623d12a54c7e174faf3c0a7e232599e, type: 3}
+  - {fileID: 7238598020678107788, guid: d6276ac45f1b70640aea32ee087d9cd9, type: 3}
+  minAsteroidScale: 0.5
+  maxAsteroidScale: 1.5
   asteroidMaterial: {fileID: 0}
   asteroidColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  asteroidSpeed: 3
-  spawnInterval: 1.5
-  moveFromLeftToRight: 1
-  moveFromRightToLeft: 0
+  minAsteroidSpeed: 2
+  maxAsteroidSpeed: 4
+  minSpawnInterval: 5
+  maxSpawnInterval: 10
   showDebugGizmos: 1
+  spawnOnStart: 1
 --- !u!1 &6805115764999165785
 GameObject:
   m_ObjectHideFlags: 0

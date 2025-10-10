@@ -4,9 +4,11 @@ using UnityEngine;
 public class AsteroidGenerator : MonoBehaviour
 {
     [Header("Generation Settings")]
-    [SerializeField] private GameObject asteroidPrefab; // Префаб астероида (если null - создаётся куб 1x1x1)
+    [SerializeField] private GameObject[] asteroidPrefabs; // Массив префабов астероидов для случайного выбора
     [SerializeField] private int initialObjectsCount = 5; // Количество объектов на старте
     [SerializeField] private float spawnInterval = 2f; // Интервал создания новых объектов (секунды)
+    [SerializeField] private float minScale = 0.8f; // Минимальный масштаб астероида
+    [SerializeField] private float maxScale = 1f; // Максимальный масштаб астероида (не больше 1x1x1)
 
     [Header("Spawn Position")]
     [SerializeField] private Vector3 spawnPosition = new Vector3(-10f, 0f, 0f); // Начальная позиция спавна
@@ -22,10 +24,6 @@ public class AsteroidGenerator : MonoBehaviour
     [Header("Despawn Settings")]
     [SerializeField] private float despawnX = 10f; // X координата, на которой объект удаляется
     [SerializeField] private bool useDespawn = true; // Использовать автоматическое удаление
-
-    [Header("Asteroid Settings")]
-    [SerializeField] private Material asteroidMaterial; // Материал для астероидов
-    [SerializeField] private Color asteroidColor = Color.white; // Цвет астероидов
 
     [Header("Debug")]
     [SerializeField] private bool showDebugInfo = false; // Показывать отладочную информацию
@@ -71,34 +69,49 @@ public class AsteroidGenerator : MonoBehaviour
     /// </summary>
     private void SpawnObject(Vector3 position)
     {
-        GameObject asteroid;
+        GameObject asteroid = null;
 
-        if (asteroidPrefab != null)
+        // Проверяем наличие префабов
+        if (asteroidPrefabs != null && asteroidPrefabs.Length > 0)
         {
-            // Создаём из префаба
-            asteroid = Instantiate(asteroidPrefab, position, Quaternion.identity, transform);
-        }
-        else
-        {
-            // Создаём куб 1x1x1
-            asteroid = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            asteroid.transform.position = position;
-            asteroid.transform.localScale = Vector3.one; // 1x1x1
-            asteroid.transform.SetParent(transform);
-
-            // Применяем материал/цвет
-            Renderer renderer = asteroid.GetComponent<Renderer>();
-            if (renderer != null)
+            // Пытаемся найти валидный префаб
+            GameObject prefab = null;
+            int attempts = 0;
+            while (prefab == null && attempts < asteroidPrefabs.Length)
             {
-                if (asteroidMaterial != null)
+                int randomIndex = Random.Range(0, asteroidPrefabs.Length);
+                if (asteroidPrefabs[randomIndex] != null)
                 {
-                    renderer.material = asteroidMaterial;
+                    prefab = asteroidPrefabs[randomIndex];
+                    break;
                 }
-                else
-                {
-                    renderer.material.color = asteroidColor;
-                }
+                attempts++;
             }
+
+            if (prefab != null)
+            {
+                // Создаём со случайным поворотом
+                Quaternion randomRotation = Quaternion.Euler(
+                    Random.Range(0f, 360f),
+                    Random.Range(0f, 360f),
+                    Random.Range(0f, 360f)
+                );
+                asteroid = Instantiate(prefab, position, randomRotation, transform);
+
+                // Применяем случайный масштаб
+                float randomScale = Random.Range(minScale, maxScale);
+                asteroid.transform.localScale = Vector3.one * randomScale;
+            }
+        }
+
+        // Если не удалось создать из префаба - НЕ создаём ничего, просто возвращаемся
+        if (asteroid == null)
+        {
+            if (showDebugInfo)
+            {
+                Debug.LogWarning($"AsteroidGenerator: Не удалось создать астероид - префабы не указаны или null");
+            }
+            return;
         }
 
         asteroid.name = $"Asteroid_{objectCounter++}";

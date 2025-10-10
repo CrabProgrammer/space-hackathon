@@ -19,9 +19,9 @@ public class LevelAsteroidSpawner : MonoBehaviour
     [SerializeField] private float spawnHeightOffset = 1.5f; // Смещение высоты от Y позиции уровня
 
     [Header("Asteroid Settings")]
-    [SerializeField] private GameObject asteroidPrefab; // Префаб астероида (опционально)
-    [SerializeField] private Material asteroidMaterial; // Материал астероидов
-    [SerializeField] private Color asteroidColor = Color.gray; // Цвет астероидов
+    [SerializeField] private GameObject[] asteroidPrefabs; // Массив префабов астероидов для случайного выбора
+    [SerializeField] private float minAsteroidScale = 0.8f; // Минимальный масштаб астероида
+    [SerializeField] private float maxAsteroidScale = 1f; // Максимальный масштаб астероида (не больше 1x1x1)
     [SerializeField] private float minAsteroidSpeed = 2f; // Минимальная скорость астероидов
     [SerializeField] private float maxAsteroidSpeed = 4f; // Максимальная скорость астероидов
     [SerializeField] private float minSpawnInterval = 5f; // Минимальный интервал между спавнами (секунды)
@@ -134,12 +134,15 @@ public class LevelAsteroidSpawner : MonoBehaviour
         AsteroidGenerator generator = generatorObj.AddComponent<AsteroidGenerator>();
 
         // Настраиваем генератор через рефлексию (т.к. поля private serialized)
-        SetGeneratorField(generator, "asteroidPrefab", asteroidPrefab);
+        SetGeneratorField(generator, "asteroidPrefabs", asteroidPrefabs);
         SetGeneratorField(generator, "initialObjectsCount", 0); // Не создаём на старте
 
         // Случайный интервал спавна для этого генератора
         float randomInterval = Random.Range(minSpawnInterval, maxSpawnInterval);
         SetGeneratorField(generator, "spawnInterval", randomInterval);
+
+        SetGeneratorField(generator, "minScale", minAsteroidScale);
+        SetGeneratorField(generator, "maxScale", maxAsteroidScale);
 
         SetGeneratorField(generator, "spawnPosition", position);
         SetGeneratorField(generator, "spawnOffsetY", 0f);
@@ -155,8 +158,6 @@ public class LevelAsteroidSpawner : MonoBehaviour
         SetGeneratorField(generator, "despawnX", despawnX);
         SetGeneratorField(generator, "useDespawn", true);
 
-        SetGeneratorField(generator, "asteroidMaterial", asteroidMaterial);
-        SetGeneratorField(generator, "asteroidColor", asteroidColor);
         SetGeneratorField(generator, "showDebugInfo", false);
 
         spawnedGenerators.Add(generatorObj);
