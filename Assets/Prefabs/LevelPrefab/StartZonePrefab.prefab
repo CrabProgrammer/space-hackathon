@@ -671,7 +671,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
@@ -1095,7 +1095,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1130083130176071716}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1229,54 +1229,54 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
+  - {x: 0.5, y: -0.5000005, z: 3.5}
+  - {x: 0, y: 1.5, z: 3.5}
   - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
+  - {x: 0.5, y: -0.5000005, z: 3.5}
   - {x: 0.5, y: -0.5, z: -0.5}
   - {x: 0.5, y: 1.5, z: 3.5}
   - {x: 0.5, y: 1.5, z: -0.5}
   - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
   - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
+  - {x: 0, y: 1.5, z: -0.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
+  - {x: 0, y: 1.5, z: -0.5}
+  - {x: 0, y: 1.5, z: 3.5}
+  - {x: 0, y: 1.5, z: 3.5}
   - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
+  - {x: 0, y: 1.5, z: -0.5}
   - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
   - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
+  - {x: 0.5, y: -0.5000005, z: 3.5}
   m_Textures0:
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 4, y: -1}
-  - {x: 0, y: -1}
-  - {x: 4, y: 1}
-  - {x: 0, y: 1}
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
-  - {x: 0, y: 1}
-  - {x: 4, y: -1}
+  - {x: 4, y: -1.0000005}
   - {x: 0, y: -1}
   - {x: 4, y: 1}
   - {x: 0, y: 1}
+  - {x: 0.5, y: -1}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 1}
+  - {x: 4, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 4, y: 1}
+  - {x: 0, y: 1}
+  - {x: 0, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: -3}
-  - {x: 1, y: -3}
-  - {x: 1, y: -3}
+  - {x: 0.5, y: -3}
+  - {x: 0.5, y: -3}
   - {x: 0, y: -3}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -1301,9 +1301,9 @@ MonoBehaviour:
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
+  - {x: -1, y: -0.0000009536743, z: 0, w: -1}
+  - {x: -1, y: -0.00000047683716, z: 0, w: -1}
+  - {x: -1, y: -0.00000047683716, z: 0, w: -1}
   - {x: -1, y: 0, z: 0, w: -1}
   m_Colors: []
   m_UnwrapParameters:
@@ -1314,11 +1314,19 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3130
+  m_VersionIndex: 3401
   m_IsSelectable: 1
-  m_SelectedFaces: 
-  m_SelectedEdges: []
-  m_SelectedVertices: 
+  m_SelectedFaces: 04000000
+  m_SelectedEdges:
+  - a: 16
+    b: 17
+  - a: 18
+    b: 16
+  - a: 17
+    b: 19
+  - a: 19
+    b: 18
+  m_SelectedVertices: 10000000110000001200000013000000
 --- !u!114 &3894883205500314973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1334,7 +1342,7 @@ MonoBehaviour:
   m_Shape:
     rid: 1418843010126840136
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 2794
+  m_UnmodifiedMeshVersion: 3189
   m_Size: {x: 1, y: 1, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
@@ -1450,8 +1458,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2858090886700309763}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -4}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: -2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1584,30 +1592,30 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
+  - {x: -0.5, y: -1, z: 2}
+  - {x: 0.5, y: -1, z: 2}
+  - {x: -0.5, y: 1, z: 2}
+  - {x: 0.5, y: 1, z: 2}
+  - {x: 0.5, y: -1, z: 2}
+  - {x: 0.5, y: -1, z: -2}
+  - {x: 0.5, y: 1, z: 2}
+  - {x: 0.5, y: 1, z: -2}
+  - {x: 0.5, y: -1, z: -2}
+  - {x: -0.5, y: -1, z: -2}
+  - {x: 0.5, y: 1, z: -2}
+  - {x: -0.5, y: 1, z: -2}
+  - {x: -0.5, y: -1, z: -2}
+  - {x: -0.5, y: -1, z: 2}
+  - {x: -0.5, y: 1, z: -2}
+  - {x: -0.5, y: 1, z: 2}
+  - {x: -0.5, y: 1, z: 2}
+  - {x: 0.5, y: 1, z: 2}
+  - {x: -0.5, y: 1, z: -2}
+  - {x: 0.5, y: 1, z: -2}
+  - {x: -0.5, y: -1, z: -2}
+  - {x: 0.5, y: -1, z: -2}
+  - {x: -0.5, y: -1, z: 2}
+  - {x: 0.5, y: -1, z: 2}
   m_Textures0:
   - {x: 1, y: -1}
   - {x: 0, y: -1}
@@ -1669,7 +1677,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3130
+  m_VersionIndex: 3549
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1689,8 +1697,8 @@ MonoBehaviour:
   m_Shape:
     rid: 1418843010126840136
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 2794
-  m_Size: {x: 1, y: 1, z: 1}
+  m_UnmodifiedMeshVersion: 3549
+  m_Size: {x: 1, y: 2, z: 4}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
     version: 2
@@ -3225,7 +3233,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5795585610186215574}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2, y: 0.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3359,54 +3367,54 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -1.5, y: -1, z: 0.5}
+  - {x: -1, y: -1.0000005, z: 0.5}
   - {x: 1.5, y: -1, z: 0.5}
-  - {x: -1.5, y: 1, z: 0.5}
+  - {x: -1, y: 1, z: 0.5}
   - {x: 1.5, y: 1, z: 0.5}
   - {x: 1.5, y: -1, z: 0.5}
-  - {x: 1.5, y: -1, z: -0.5}
+  - {x: 1.5, y: -1.0000005, z: 0}
   - {x: 1.5, y: 1, z: 0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: 1.5, y: -1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
-  - {x: -1.5, y: -1, z: 0.5}
-  - {x: -1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: 1, z: 0.5}
-  - {x: -1.5, y: 1, z: 0.5}
+  - {x: 1.5, y: 1, z: 0}
+  - {x: 1.5, y: -1.0000005, z: 0}
+  - {x: -1, y: -1.0000005, z: 0}
+  - {x: 1.5, y: 1, z: 0}
+  - {x: -1, y: 1, z: 0}
+  - {x: -1, y: -1.0000005, z: 0}
+  - {x: -1, y: -1.0000005, z: 0.5}
+  - {x: -1, y: 1, z: 0}
+  - {x: -1, y: 1, z: 0.5}
+  - {x: -1, y: 1, z: 0.5}
   - {x: 1.5, y: 1, z: 0.5}
-  - {x: -1.5, y: 1, z: -0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
-  - {x: 1.5, y: -1, z: -0.5}
-  - {x: -1.5, y: -1, z: 0.5}
+  - {x: -1, y: 1, z: 0}
+  - {x: 1.5, y: 1, z: 0}
+  - {x: -1, y: -1.0000005, z: 0}
+  - {x: 1.5, y: -1.0000005, z: 0}
+  - {x: -1, y: -1.0000005, z: 0.5}
   - {x: 1.5, y: -1, z: 0.5}
   m_Textures0:
-  - {x: 3, y: -1}
+  - {x: 2.5, y: -1.0000005}
   - {x: 0, y: -1}
-  - {x: 3, y: 1}
+  - {x: 2.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: -1}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 3, y: -1}
-  - {x: 0, y: -1}
-  - {x: 3, y: 1}
+  - {x: 2.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 2.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 3, y: 1}
-  - {x: 0, y: 0}
-  - {x: 3, y: 0}
-  - {x: 3, y: 0}
-  - {x: 0, y: 0}
-  - {x: 3, y: 1}
+  - {x: 2.5, y: 1}
+  - {x: 0, y: 0.5}
+  - {x: 2.5, y: 0.5}
+  - {x: 2.5, y: 0.5}
+  - {x: 0, y: 0.5}
+  - {x: 2.5, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -3432,9 +3440,9 @@ MonoBehaviour:
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
+  - {x: -1, y: -0.00000009536743, z: 0, w: -1}
+  - {x: -1, y: -0.00000009536743, z: 0, w: -1}
+  - {x: -1, y: -0.00000019073487, z: 0, w: -1}
   m_Colors: []
   m_UnwrapParameters:
     m_HardAngle: 88
@@ -3444,7 +3452,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1795
+  m_VersionIndex: 1940
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3464,7 +3472,7 @@ MonoBehaviour:
   m_Shape:
     rid: 1418843010126840088
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 1795
+  m_UnmodifiedMeshVersion: 1866
   m_Size: {x: 3, y: 2, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
@@ -3625,7 +3633,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6692650719355046895}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 7, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3759,54 +3767,54 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
+  - {x: -0.5, y: -0.5000005, z: 3.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
   - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
+  - {x: 0, y: 1.5, z: 3.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
+  - {x: 0, y: 1.5, z: 3.5}
+  - {x: 0, y: 1.5, z: -0.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
   - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
+  - {x: 0, y: 1.5, z: -0.5}
   - {x: -0.5, y: 1.5, z: -0.5}
   - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
+  - {x: -0.5, y: -0.5000005, z: 3.5}
   - {x: -0.5, y: 1.5, z: -0.5}
   - {x: -0.5, y: 1.5, z: 3.5}
   - {x: -0.5, y: 1.5, z: 3.5}
-  - {x: 0.5, y: 1.5, z: 3.5}
+  - {x: 0, y: 1.5, z: 3.5}
   - {x: -0.5, y: 1.5, z: -0.5}
-  - {x: 0.5, y: 1.5, z: -0.5}
+  - {x: 0, y: 1.5, z: -0.5}
   - {x: -0.5, y: -0.5, z: -0.5}
-  - {x: 0.5, y: -0.5, z: -0.5}
-  - {x: -0.5, y: -0.5, z: 3.5}
-  - {x: 0.5, y: -0.5, z: 3.5}
+  - {x: 0, y: -0.5000005, z: -0.5}
+  - {x: -0.5, y: -0.5000005, z: 3.5}
+  - {x: 0, y: -0.5000005, z: 3.5}
   m_Textures0:
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 4, y: -1}
-  - {x: 0, y: -1}
+  - {x: 4, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
   - {x: 4, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: -1}
+  - {x: 0.5, y: -1.0000005}
   - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
   - {x: 4, y: -1}
-  - {x: 0, y: -1}
+  - {x: 0, y: -1.0000005}
   - {x: 4, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: -3}
-  - {x: 1, y: -3}
-  - {x: 1, y: -3}
+  - {x: 0.5, y: -3}
+  - {x: 0.5, y: -3}
   - {x: 0, y: -3}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -3831,9 +3839,9 @@ MonoBehaviour:
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
+  - {x: -1, y: 0.0000009536743, z: 0, w: -1}
+  - {x: -1, y: 0.00000047683716, z: 0, w: -1}
+  - {x: -1, y: 0.00000047683716, z: 0, w: -1}
   - {x: -1, y: 0, z: 0, w: -1}
   m_Colors: []
   m_UnwrapParameters:
@@ -3844,7 +3852,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3130
+  m_VersionIndex: 3609
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3864,7 +3872,7 @@ MonoBehaviour:
   m_Shape:
     rid: 1418843010126840136
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 2794
+  m_UnmodifiedMeshVersion: 3267
   m_Size: {x: 1, y: 1, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
@@ -3980,7 +3988,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7604560793701981041}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 6, y: 0.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4115,53 +4123,53 @@ MonoBehaviour:
   m_SharedTextures: []
   m_Positions:
   - {x: -1.5, y: -1, z: 0.5}
-  - {x: 1.5, y: -1, z: 0.5}
+  - {x: 1, y: -1.0000005, z: 0.5}
   - {x: -1.5, y: 1, z: 0.5}
-  - {x: 1.5, y: 1, z: 0.5}
-  - {x: 1.5, y: -1, z: 0.5}
-  - {x: 1.5, y: -1, z: -0.5}
-  - {x: 1.5, y: 1, z: 0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: 1.5, y: -1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
+  - {x: 1, y: 1, z: 0.5}
+  - {x: 1, y: -1.0000005, z: 0.5}
+  - {x: 1, y: -1.0000005, z: 0}
+  - {x: 1, y: 1, z: 0.5}
+  - {x: 1, y: 1, z: 0}
+  - {x: 1, y: -1.0000005, z: 0}
+  - {x: -1.5, y: -1.0000005, z: 0}
+  - {x: 1, y: 1, z: 0}
+  - {x: -1.5, y: 1, z: 0}
+  - {x: -1.5, y: -1.0000005, z: 0}
   - {x: -1.5, y: -1, z: 0.5}
-  - {x: -1.5, y: 1, z: -0.5}
+  - {x: -1.5, y: 1, z: 0}
   - {x: -1.5, y: 1, z: 0.5}
   - {x: -1.5, y: 1, z: 0.5}
-  - {x: 1.5, y: 1, z: 0.5}
-  - {x: -1.5, y: 1, z: -0.5}
-  - {x: 1.5, y: 1, z: -0.5}
-  - {x: -1.5, y: -1, z: -0.5}
-  - {x: 1.5, y: -1, z: -0.5}
+  - {x: 1, y: 1, z: 0.5}
+  - {x: -1.5, y: 1, z: 0}
+  - {x: 1, y: 1, z: 0}
+  - {x: -1.5, y: -1.0000005, z: 0}
+  - {x: 1, y: -1.0000005, z: 0}
   - {x: -1.5, y: -1, z: 0.5}
-  - {x: 1.5, y: -1, z: 0.5}
+  - {x: 1, y: -1.0000005, z: 0.5}
   m_Textures0:
-  - {x: 3, y: -1}
+  - {x: 2.5, y: -1}
+  - {x: 0, y: -1.0000005}
+  - {x: 2.5, y: 1}
+  - {x: 0, y: 1}
+  - {x: 0.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 0.5, y: 1}
+  - {x: 0, y: 1}
+  - {x: 2.5, y: -1.0000005}
+  - {x: 0, y: -1.0000005}
+  - {x: 2.5, y: 1}
+  - {x: 0, y: 1}
+  - {x: 0.5, y: -1.0000005}
   - {x: 0, y: -1}
-  - {x: 3, y: 1}
-  - {x: 0, y: 1}
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
-  - {x: 0, y: 1}
-  - {x: 3, y: -1}
-  - {x: 0, y: -1}
-  - {x: 3, y: 1}
-  - {x: 0, y: 1}
-  - {x: 1, y: -1}
-  - {x: 0, y: -1}
-  - {x: 1, y: 1}
+  - {x: 0.5, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 3, y: 1}
-  - {x: 0, y: 0}
-  - {x: 3, y: 0}
-  - {x: 3, y: 0}
-  - {x: 0, y: 0}
-  - {x: 3, y: 1}
+  - {x: 2.5, y: 1}
+  - {x: 0, y: 0.5}
+  - {x: 2.5, y: 0.5}
+  - {x: 2.5, y: 0.5}
+  - {x: 0, y: 0.5}
+  - {x: 2.5, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -4187,9 +4195,9 @@ MonoBehaviour:
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
+  - {x: -1, y: 0.00000009536743, z: 0, w: -1}
+  - {x: -1, y: 0.00000009536743, z: 0, w: -1}
+  - {x: -1, y: 0.00000019073487, z: 0, w: -1}
   m_Colors: []
   m_UnwrapParameters:
     m_HardAngle: 88
@@ -4199,7 +4207,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1795
+  m_VersionIndex: 2038
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -4219,7 +4227,7 @@ MonoBehaviour:
   m_Shape:
     rid: 1418843010126840088
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 1795
+  m_UnmodifiedMeshVersion: 1980
   m_Size: {x: 3, y: 2, z: 1}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
@@ -4687,7 +4695,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fb6c636d71fd07049b68802608bae5c8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.271
+      value: 2.014
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fb6c636d71fd07049b68802608bae5c8, type: 3}
       propertyPath: m_LocalPosition.z
