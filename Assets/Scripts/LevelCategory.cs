@@ -8,7 +8,8 @@ public enum LevelCategoryType
     Uncategorized,
     Labyrinths,
     Turrets,
-    Robots
+    Robots,
+    Fire
 }
 
 /// <summary>
