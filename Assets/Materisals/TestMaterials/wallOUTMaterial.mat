@@ -39,7 +39,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 3f4e5f2992415aa489384d93f950d280, type: 3}
+        m_Texture: {fileID: 2800000, guid: feb6dd81d305fbf40a5c3fa5ce25e78a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -47,12 +47,14 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 3f4e5f2992415aa489384d93f950d280, type: 3}
+        m_Texture: {fileID: 2800000, guid: feb6dd81d305fbf40a5c3fa5ce25e78a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _DstBlend: 0
+    - _Metallic: 0.351
+    - _Smoothness: 0.404
     - _ZWrite: 1
     m_Colors: []
   m_BuildTextureStacks: []
