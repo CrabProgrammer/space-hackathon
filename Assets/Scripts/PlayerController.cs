@@ -188,6 +188,13 @@ public class PlayerController : MonoBehaviour
     {
         if (isMoving || isRotating) return;
 
+        // Проверяем, есть ли земля ПОД ТЕКУЩЕЙ позицией игрока
+        if (!Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
+        {
+            Debug.Log("Движение заблокировано: персонаж в воздухе");
+            return; // Не двигаемся, если уже в воздухе
+        }
+
         // Вычисляем новую целевую позицию
         Vector3 potentialPosition = transform.position + direction * moveDistance;
 
