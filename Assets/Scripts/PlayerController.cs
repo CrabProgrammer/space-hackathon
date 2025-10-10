@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.SceneManagement;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class PlayerController : MonoBehaviour
@@ -19,6 +20,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 0.3f; // Высота прыжка
     [SerializeField] private AnimationCurve jumpCurve = AnimationCurve.EaseInOut(0, 0, 1, 1); // Кривая прыжка
 
+    [Header("Collision Detection")]
+    [SerializeField] private LayerMask obstacleLayer; // Слой для стен/препятствий
+    [SerializeField] private float checkRadius = 0.4f; // Радиус проверки препятствий
+    [SerializeField] private float groundCheckDistance = 1f; // Расстояние проверки земли вниз
+    [SerializeField] private float fallThreshold = -5f; // На какой высоте считаем что упали
+    [SerializeField] private float reloadDelay = 1f; // Задержка перед перезагрузкой (секунды)
+
     [Header("Swipe Settings")]
     [SerializeField] private float minSwipeDistance = 50f; // Минимальное расстояние для распознавания свайпа (в пикселях)
 
@@ -34,6 +42,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 lastMoveInput;
     private float moveProgress = 0f; // Прогресс движения от 0 до 1
     private float startY; // Начальная высота
+    private bool isFalling = false; // Флаг падения
 
     // Для обработки свайпов
     private Vector2 startTouchPosition;
@@ -72,6 +81,7 @@ public class PlayerController : MonoBehaviour
         startPosition = transform.position;
         targetRotation = transform.rotation;
         startY = transform.position.y;
+        moveProgress = 1f; // Ensure no jump animation on start
     }
 
     void Update()
@@ -86,6 +96,9 @@ public class PlayerController : MonoBehaviour
         {
             MoveToTarget();
         }
+
+        // Всегда проверяем, не упали ли мы (даже во время движения)
+        CheckForFall();
     }
 
     // Обработка клавиатурного ввода через Input System
@@ -175,12 +188,20 @@ public class PlayerController : MonoBehaviour
     {
         if (isMoving || isRotating) return;
 
+        // Вычисляем новую целевую позицию
+        Vector3 potentialPosition = transform.position + direction * moveDistance;
+
+        // Проверяем, нет ли препятствия в целевой позиции
+        if (Physics.CheckSphere(potentialPosition, checkRadius, obstacleLayer))
+        {
+            Debug.Log("Движение заблокировано: препятствие");
+            return; // Не двигаемся, если есть препятствие
+        }
+
         // Сохраняем начальную позицию и сбрасываем прогресс
         startPosition = transform.position;
         moveProgress = 0f;
-
-        // Вычисляем новую целевую позицию
-        targetPosition = transform.position + direction * moveDistance;
+        targetPosition = potentialPosition;
 
         // Устанавливаем целевой поворот в направлении движения
         if (rotateOnMove && direction != Vector3.zero)
@@ -258,6 +279,34 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Проверка падения
+    void CheckForFall()
+    {
+        if (isFalling) return; // Уже падаем, не проверяем снова
+
+        // Проверяем, есть ли земля под персонажем
+        bool hasGround = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance);
+
+        // Если нет земли или упали ниже порога - запускаем процесс перезагрузки
+        if (!hasGround || transform.position.y < fallThreshold)
+        {
+            Debug.Log("Игрок упал! Перезагрузка через " + reloadDelay + " сек...");
+            isFalling = true;
+            StartCoroutine(ReloadSceneAfterDelay());
+        }
+    }
+
+    // Корутина для перезагрузки с задержкой
+    System.Collections.IEnumerator ReloadSceneAfterDelay()
+    {
+        // Ждём заданное время
+        yield return new WaitForSeconds(reloadDelay);
+
+        // Перезагружаем сцену
+        Scene currentScene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(currentScene.name);
+    }
+
     // Опциональный метод для проверки границ
     public void SetBounds(float minX, float maxX, float minZ, float maxZ)
     {
@@ -266,5 +315,17 @@ public class PlayerController : MonoBehaviour
         clampedPosition.z = Mathf.Clamp(clampedPosition.z, minZ, maxZ);
         transform.position = clampedPosition;
         targetPosition = clampedPosition;
+    }
+
+    // Визуализация проверок в редакторе
+    void OnDrawGizmosSelected()
+    {
+        // Рисуем сферу проверки препятствий
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, checkRadius);
+
+        // Рисуем луч проверки земли
+        Gizmos.color = Color.green;
+        Gizmos.DrawRay(transform.position, Vector3.down * groundCheckDistance);
     }
 }

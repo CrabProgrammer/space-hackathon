@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7201432447269494595}
   - component: {fileID: 3500956359460891066}
   - component: {fileID: 8492899376651377987}
+  - component: {fileID: 104659958920969189}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -102,7 +103,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.7, y: 1.7, z: 0.7}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8492899376651377987
 MonoBehaviour:
@@ -119,8 +120,8 @@ MonoBehaviour:
   moveDistance: 1
   moveSpeed: 10
   rotateOnMove: 1
-  rotationSpeed: 720
-  rotateBeforeMove: 1
+  rotationSpeed: 3000
+  rotateBeforeMove: 0
   jumpOnMove: 1
   jumpHeight: 0.3
   jumpCurve:
@@ -147,8 +148,42 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  checkRadius: 0.4
+  groundCheckDistance: 1.5
+  fallThreshold: -5
+  reloadDelay: 1
   minSwipeDistance: 50
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!54 &104659958920969189
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948954792905510255}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!1001 &1355011700058377365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -175,7 +210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b111ff03b91eda0488662c7de5589701, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.49
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b111ff03b91eda0488662c7de5589701, type: 3}
       propertyPath: m_LocalPosition.z
@@ -251,7 +286,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2165279414092788164}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: 0e3696da293a51b42aeb69da60421887, type: 3}
   m_Controller: {fileID: 9100000, guid: f5001c5514a913f4e88248b9c24c435b, type: 2}
   m_CullingMode: 0
