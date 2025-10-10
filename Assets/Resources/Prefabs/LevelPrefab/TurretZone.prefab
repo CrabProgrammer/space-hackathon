@@ -763,7 +763,7 @@ MonoBehaviour:
   turretPrefab: {fileID: 3298449308603644735, guid: 4550fa9f99ba38b44ab0b9405e28ed7f, type: 3}
   minTurrets: 4
   turretSpawnChance: 0.6
-  turretOffset: {x: 0, y: 0, z: 0}
+  turretOffset: {x: 0, y: 1, z: -0.5}
   spawnOnStart: 1
   clearOnSpawn: 1
 --- !u!1 &9192451577262777831
