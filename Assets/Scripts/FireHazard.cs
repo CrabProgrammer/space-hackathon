@@ -1,12 +1,11 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class FireHazard : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] private string playerTag = "Player"; // Тег игрока
-    [SerializeField] private float reloadDelay = 1f; // Задержка перед перезагрузкой сцены
+    [SerializeField] private float deathDelay = 1f; // Задержка перед показом окна смерти
 
     private bool isTriggered = false;
 
@@ -28,18 +27,21 @@ public class FireHazard : MonoBehaviour
                 playerAnimator.SetBool(isFallingHash, true);
             }
 
-            StartCoroutine(ReloadSceneAfterDelay());
+            StartCoroutine(ShowDeathWindowAfterDelay());
         }
     }
 
-    private IEnumerator ReloadSceneAfterDelay()
+    private IEnumerator ShowDeathWindowAfterDelay()
     {
-        // Ждём заданное время
-        yield return new WaitForSeconds(reloadDelay);
+        // Ждём заданное время (для проигрывания анимации)
+        yield return new WaitForSeconds(deathDelay);
 
-        // Перезагружаем сцену
-        Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(currentScene.name);
+        // Показываем окно смерти
+        PauseUIController pauseController = FindFirstObjectByType<PauseUIController>();
+        if (pauseController != null)
+        {
+            pauseController.ShowDeathWindow();
+        }
     }
 
     // Визуализация в редакторе

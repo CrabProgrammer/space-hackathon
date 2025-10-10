@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
-using UnityEngine.SceneManagement;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class PlayerController : MonoBehaviour
@@ -360,19 +359,21 @@ public class PlayerController : MonoBehaviour
                 animator.SetBool(isFallingHash, true);
             }
 
-            StartCoroutine(ReloadSceneAfterDelay());
+            StartCoroutine(ShowDeathWindowAfterDelay());
         }
     }
 
-    // Корутина для перезагрузки с задержкой
-    System.Collections.IEnumerator ReloadSceneAfterDelay()
+    // Корутина для показа окна смерти с задержкой
+    System.Collections.IEnumerator ShowDeathWindowAfterDelay()
     {
-        // Ждём заданное время
+        // Ждём заданное время (для проигрывания анимации)
         yield return new WaitForSeconds(reloadDelay);
 
-        // Перезагружаем сцену
-        Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(currentScene.name);
+        // Показываем окно смерти
+        if (pauseController != null)
+        {
+            pauseController.ShowDeathWindow();
+        }
     }
 
     // Опциональный метод для проверки границ
