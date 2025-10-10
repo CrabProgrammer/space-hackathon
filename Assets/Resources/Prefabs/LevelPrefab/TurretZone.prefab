@@ -720,6 +720,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8188728897877077346}
   - component: {fileID: 1654893816603190946}
+  - component: {fileID: 2856256616575572987}
   m_Layer: 0
   m_Name: TurretZone
   m_TagString: Untagged
@@ -766,6 +767,19 @@ MonoBehaviour:
   turretOffset: {x: 0, y: 1, z: -0.5}
   spawnOnStart: 1
   clearOnSpawn: 1
+--- !u!114 &2856256616575572987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4802360530197321900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90655f4b84591e84dbd6a8dff9e0935b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
+  category: 2
 --- !u!1 &9192451577262777831
 GameObject:
   m_ObjectHideFlags: 0

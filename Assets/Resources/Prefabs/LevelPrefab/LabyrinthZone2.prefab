@@ -1074,6 +1074,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4561005029025835313}
+  - component: {fileID: 4783360920555675226}
   m_Layer: 0
   m_Name: LabyrinthZone2
   m_TagString: Untagged
@@ -1101,6 +1102,19 @@ Transform:
   - {fileID: 5037270172342197487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4783360920555675226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5136125536334486341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90655f4b84591e84dbd6a8dff9e0935b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCategory
+  category: 1
 --- !u!1 &6639302326633578666
 GameObject:
   m_ObjectHideFlags: 0

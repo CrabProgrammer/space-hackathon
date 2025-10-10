@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -6,8 +7,11 @@ public class LevelManager : MonoBehaviour
     [Header("Level Settings")]
     [SerializeField] private float levelLength = 20f; // Длина одного уровня по оси Z
     [SerializeField] private int initialLevelsCount = 6; // Количество случайных уровней на старте (после стартового). Далее генерируются бесконечно
-    [SerializeField] private float spawnDistanceAhead = 80f; // Расстояние впереди камеры для спавна новых уровней (должно быть > 3-4 длин уровня)
-    [SerializeField] private float deleteDistanceBehind = 40f; // Расстояние позади камеры для удаления старых уровней
+    [SerializeField] private float spawnDistanceAhead = 80f; // Расстояние впереди игрока для спавна новых уровней (должно быть > 3-4 длин уровня)
+    [SerializeField] private float deleteDistanceBehind = 40f; // Расстояние позади игрока для удаления старых уровней
+
+    [Header("Category Settings")]
+    [SerializeField] private int maxConsecutiveSameCategory = 2; // Максимальное количество уровней одной категории подряд
 
     [Header("References")]
     [SerializeField] private Transform player; // Ссылка на игрока (используется для генерации и удаления уровней)
@@ -15,12 +19,29 @@ public class LevelManager : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool showDebugInfo = true; // Показывать debug информацию
 
+    // Класс для хранения информации об уровне
+    private class LevelInfo
+    {
+        public GameObject prefab;
+        public string category;
+
+        public LevelInfo(GameObject prefab, string category)
+        {
+            this.prefab = prefab;
+            this.category = category;
+        }
+    }
+
     // Автоматически загружаемые префабы уровней
     private GameObject startZonePrefab;
-    private List<GameObject> levelPrefabs = new List<GameObject>();
+    private List<LevelInfo> levelInfos = new List<LevelInfo>();
+    private Dictionary<string, List<LevelInfo>> levelsByCategory = new Dictionary<string, List<LevelInfo>>();
 
     // Активные уровни в сцене
     private List<GameObject> activeLevels = new List<GameObject>();
+
+    // История последних созданных категорий (для отслеживания повторений)
+    private Queue<string> recentCategories = new Queue<string>();
 
     // Позиция следующего уровня
     private float nextLevelZPosition = 0f;
@@ -58,11 +79,11 @@ public class LevelManager : MonoBehaviour
 
     /// <summary>
     /// Автоматически загружает все префабы уровней из папки Assets/Resources/Prefabs/LevelPrefab
+    /// Определяет категорию по пути к файлу (Fire, Labyrinths, Turrets и т.д.)
     /// </summary>
     private void LoadLevelPrefabs()
     {
-        // Загружаем все префабы из папки Resources/Prefabs/LevelPrefab
-        // Важно: префабы должны быть в папке Resources для динамической загрузки
+        // Загружаем все префабы из папки Resources/Prefabs/LevelPrefab (включая подпапки)
         GameObject[] allPrefabs = Resources.LoadAll<GameObject>("Prefabs/LevelPrefab");
 
         if (allPrefabs.Length == 0)
@@ -81,9 +102,21 @@ public class LevelManager : MonoBehaviour
             }
             else
             {
-                levelPrefabs.Add(prefab);
+                // Определяем категорию из компонента LevelCategory или из имени папки
+                string category = GetCategoryFromPrefab(prefab);
+
+                LevelInfo levelInfo = new LevelInfo(prefab, category);
+                levelInfos.Add(levelInfo);
+
+                // Добавляем в словарь по категориям
+                if (!levelsByCategory.ContainsKey(category))
+                {
+                    levelsByCategory[category] = new List<LevelInfo>();
+                }
+                levelsByCategory[category].Add(levelInfo);
+
                 if (showDebugInfo)
-                    Debug.Log($"LevelManager: Загружен уровень - {prefab.name}");
+                    Debug.Log($"LevelManager: Загружен уровень - {prefab.name} (Категория: {category})");
             }
         }
 
@@ -92,10 +125,35 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: StartZonePrefab не найден!");
         }
 
-        if (levelPrefabs.Count == 0)
+        if (levelInfos.Count == 0)
         {
             Debug.LogError("LevelManager: Не найдено префабов уровней (кроме стартового)!");
         }
+
+        if (showDebugInfo)
+        {
+            Debug.Log($"LevelManager: Всего загружено {levelInfos.Count} уровней в {levelsByCategory.Count} категориях:");
+            foreach (var kvp in levelsByCategory)
+            {
+                Debug.Log($"  - {kvp.Key}: {kvp.Value.Count} уровней");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Получает категорию префаба из компонента LevelCategory
+    /// </summary>
+    private string GetCategoryFromPrefab(GameObject prefab)
+    {
+        // Проверяем наличие компонента LevelCategory
+        LevelCategory levelCategory = prefab.GetComponent<LevelCategory>();
+        if (levelCategory != null)
+        {
+            return levelCategory.GetCategoryName();
+        }
+
+        // Если компонента нет - возвращаем Uncategorized
+        return "Uncategorized";
     }
 
     /// <summary>
@@ -104,7 +162,7 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     private void GenerateInitialLevels()
     {
-        if (startZonePrefab == null || levelPrefabs.Count == 0)
+        if (startZonePrefab == null || levelInfos.Count == 0)
         {
             Debug.LogError("LevelManager: Невозможно сгенерировать уровни - префабы не загружены!");
             return;
@@ -114,12 +172,15 @@ public class LevelManager : MonoBehaviour
         SpawnLevel(startZonePrefab, nextLevelZPosition);
         nextLevelZPosition += levelLength;
 
-        // 2. Генерируем начальные случайные уровни
+        // 2. Генерируем начальные случайные уровни с учётом категорий
         for (int i = 0; i < initialLevelsCount; i++)
         {
-            GameObject randomPrefab = GetRandomLevelPrefab();
-            SpawnLevel(randomPrefab, nextLevelZPosition);
-            nextLevelZPosition += levelLength;
+            LevelInfo levelInfo = GetRandomLevelInfo();
+            if (levelInfo != null)
+            {
+                SpawnLevel(levelInfo.prefab, nextLevelZPosition);
+                nextLevelZPosition += levelLength;
+            }
         }
 
         if (showDebugInfo)
@@ -134,7 +195,7 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     private void CheckAndSpawnNewLevel()
     {
-        if (player == null || levelPrefabs.Count == 0) return;
+        if (player == null || levelInfos.Count == 0) return;
 
         // Проверяем расстояние до следующей точки спавна относительно ИГРОКА
         float playerZ = player.position.z;
@@ -152,15 +213,18 @@ public class LevelManager : MonoBehaviour
 
         while (playerZ + spawnDistanceAhead >= nextLevelZPosition && spawnedCount < maxSpawnPerFrame)
         {
-            // Генерируем случайный уровень (StartZonePrefab никогда не попадает сюда)
-            GameObject randomPrefab = GetRandomLevelPrefab();
-            SpawnLevel(randomPrefab, nextLevelZPosition);
-            nextLevelZPosition += levelLength;
-            spawnedCount++;
-
-            if (showDebugInfo)
+            // Генерируем случайный уровень с учётом категорий (StartZonePrefab никогда не попадает сюда)
+            LevelInfo levelInfo = GetRandomLevelInfo();
+            if (levelInfo != null)
             {
-                Debug.Log($"LevelManager: Создан новый уровень #{spawnedCount}! Следующий будет на позиции Z={nextLevelZPosition}, Активных уровней={activeLevels.Count}");
+                SpawnLevel(levelInfo.prefab, nextLevelZPosition);
+                nextLevelZPosition += levelLength;
+                spawnedCount++;
+
+                if (showDebugInfo)
+                {
+                    Debug.Log($"LevelManager: Создан новый уровень #{spawnedCount} ({levelInfo.category})! Следующий будет на позиции Z={nextLevelZPosition}, Активных уровней={activeLevels.Count}");
+                }
             }
         }
     }
@@ -234,14 +298,59 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Возвращает случайный префаб уровня (кроме стартового)
+    /// Возвращает случайный LevelInfo с учётом ограничений по категориям.
+    /// Не допускает более maxConsecutiveSameCategory уровней одной категории подряд.
     /// </summary>
-    private GameObject GetRandomLevelPrefab()
+    private LevelInfo GetRandomLevelInfo()
     {
-        if (levelPrefabs.Count == 0) return null;
+        if (levelInfos.Count == 0) return null;
 
-        int randomIndex = Random.Range(0, levelPrefabs.Count);
-        return levelPrefabs[randomIndex];
+        // Определяем запрещённую категорию (если достигнут лимит повторений)
+        string forbiddenCategory = null;
+        if (recentCategories.Count >= maxConsecutiveSameCategory)
+        {
+            // Проверяем, все ли последние N категорий одинаковые
+            string firstCategory = recentCategories.First();
+            if (recentCategories.All(cat => cat == firstCategory))
+            {
+                forbiddenCategory = firstCategory;
+            }
+        }
+
+        // Фильтруем доступные уровни
+        List<LevelInfo> availableLevels;
+        if (forbiddenCategory != null)
+        {
+            availableLevels = levelInfos.Where(info => info.category != forbiddenCategory).ToList();
+
+            if (availableLevels.Count == 0)
+            {
+                // Если все уровни из запрещённой категории, всё равно берём из неё
+                Debug.LogWarning($"LevelManager: Все уровни из категории {forbiddenCategory}, игнорируем ограничение.");
+                availableLevels = levelInfos;
+            }
+            else if (showDebugInfo)
+            {
+                Debug.Log($"LevelManager: Категория '{forbiddenCategory}' временно заблокирована (достигнут лимит {maxConsecutiveSameCategory} подряд)");
+            }
+        }
+        else
+        {
+            availableLevels = levelInfos;
+        }
+
+        // Выбираем случайный уровень из доступных
+        int randomIndex = Random.Range(0, availableLevels.Count);
+        LevelInfo selectedLevel = availableLevels[randomIndex];
+
+        // Обновляем историю категорий
+        recentCategories.Enqueue(selectedLevel.category);
+        if (recentCategories.Count > maxConsecutiveSameCategory)
+        {
+            recentCategories.Dequeue();
+        }
+
+        return selectedLevel;
     }
 
     // Debug визуализация в редакторе
@@ -289,4 +398,5 @@ public class LevelManager : MonoBehaviour
     public int GetActiveLevelsCount() => activeLevels.Count;
     public float GetNextLevelPosition() => nextLevelZPosition;
     public void SetLevelLength(float length) => levelLength = length;
+    public void SetMaxConsecutiveSameCategory(int max) => maxConsecutiveSameCategory = Mathf.Max(1, max);
 }
