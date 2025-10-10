@@ -15,6 +15,12 @@ public class RobotController : MonoBehaviour
     [SerializeField] private float checkRadius = 0.4f;
     [SerializeField] private float groundCheckDistance = 1f;
 
+    [Header("Player Collision")]
+    [SerializeField] private string playerTag = "Player"; // Тег игрока
+    [SerializeField] private float reloadDelay = 1f; // Задержка перед перезагрузкой
+
+    private bool hasKilledPlayer = false;
+
     // Состояние движения
     private enum MovementPhase { HorizontalMovement, Turning, VerticalMovement, Stuck }
     private MovementPhase currentPhase = MovementPhase.HorizontalMovement;
@@ -210,6 +216,38 @@ public class RobotController : MonoBehaviour
             currentPhase = MovementPhase.VerticalMovement;
             nextMoveTime = Time.time + moveDelay;
         }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        // Проверяем столкновение с игроком
+        if (!hasKilledPlayer && collision.gameObject.CompareTag(playerTag))
+        {
+            hasKilledPlayer = true;
+            Debug.Log($"Робот столкнулся с игроком! Перезагрузка через {reloadDelay} сек...");
+            StartCoroutine(ReloadSceneAfterDelay());
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        // Проверяем столкновение с игроком через триггер
+        if (!hasKilledPlayer && other.CompareTag(playerTag))
+        {
+            hasKilledPlayer = true;
+            Debug.Log($"Робот столкнулся с игроком (триггер)! Перезагрузка через {reloadDelay} сек...");
+            StartCoroutine(ReloadSceneAfterDelay());
+        }
+    }
+
+    private System.Collections.IEnumerator ReloadSceneAfterDelay()
+    {
+        // Ждём заданное время
+        yield return new WaitForSeconds(reloadDelay);
+
+        // Перезагружаем сцену
+        UnityEngine.SceneManagement.Scene currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(currentScene.name);
     }
 
     void OnDrawGizmosSelected()

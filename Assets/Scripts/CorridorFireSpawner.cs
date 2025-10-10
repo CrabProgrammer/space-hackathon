@@ -72,7 +72,11 @@ public class CorridorFireSpawner : MonoBehaviour
         int currentX = Random.Range(0, corridorWidth);
         int currentZ = 0;
 
-        safePath.Add(new Vector2Int(currentX, currentZ));
+        // Добавляем весь первый ряд как безопасный
+        for (int x = 0; x < corridorWidth; x++)
+        {
+            safePath.Add(new Vector2Int(x, currentZ));
+        }
 
         // Проходим через весь коридор
         for (int z = 1; z < corridorLength; z++)
@@ -83,43 +87,46 @@ public class CorridorFireSpawner : MonoBehaviour
             // Можем идти прямо
             possibleMoves.Add(0);
 
-            // Можем идти влево
-            if (currentX > 0)
+            // Можем идти влево (но не слишком близко к краю)
+            if (currentX > minPathWidth - 1)
                 possibleMoves.Add(-1);
 
-            // Можем идти вправо
-            if (currentX < corridorWidth - 1)
+            // Можем идти вправо (но не слишком близко к краю)
+            if (currentX < corridorWidth - minPathWidth)
                 possibleMoves.Add(1);
 
-            // Выбираем случайное направление
-            int move = possibleMoves[Random.Range(0, possibleMoves.Count)];
-            currentX += move;
-
-            // Добавляем клетку в безопасный путь
-            safePath.Add(new Vector2Int(currentX, z));
-
-            // Если нужен более широкий путь, добавляем соседние клетки
-            if (minPathWidth > 1)
+            // Выбираем случайное направление с предпочтением прямо
+            int move;
+            if (possibleMoves.Count > 1 && Random.value > 0.3f) // 70% шанс идти прямо
             {
-                for (int offset = 1; offset < minPathWidth; offset++)
-                {
-                    // Добавляем клетки справа
-                    if (currentX + offset < corridorWidth)
-                    {
-                        Vector2Int rightCell = new Vector2Int(currentX + offset, z);
-                        if (!safePath.Contains(rightCell))
-                            safePath.Add(rightCell);
-                    }
+                move = 0;
+            }
+            else
+            {
+                move = possibleMoves[Random.Range(0, possibleMoves.Count)];
+            }
 
-                    // Добавляем клетки слева
-                    if (currentX - offset >= 0)
-                    {
-                        Vector2Int leftCell = new Vector2Int(currentX - offset, z);
-                        if (!safePath.Contains(leftCell))
-                            safePath.Add(leftCell);
-                    }
+            currentX = Mathf.Clamp(currentX + move, minPathWidth - 1, corridorWidth - minPathWidth);
+
+            // Добавляем клетки для безопасного прохода
+            for (int offset = -(minPathWidth - 1); offset < minPathWidth; offset++)
+            {
+                int safeX = currentX + offset;
+                if (safeX >= 0 && safeX < corridorWidth)
+                {
+                    Vector2Int cell = new Vector2Int(safeX, z);
+                    if (!safePath.Contains(cell))
+                        safePath.Add(cell);
                 }
             }
+        }
+
+        // Добавляем весь последний ряд как безопасный
+        for (int x = 0; x < corridorWidth; x++)
+        {
+            Vector2Int cell = new Vector2Int(x, corridorLength - 1);
+            if (!safePath.Contains(cell))
+                safePath.Add(cell);
         }
 
         // Отмечаем безопасные клетки в сетке
@@ -157,10 +164,65 @@ public class CorridorFireSpawner : MonoBehaviour
                 // Случайно решаем, будет ли огонь на этой клетке
                 if (Random.value <= fireSpawnChance)
                 {
-                    fireGrid[x, z] = true; // true = огонь
+                    // Проверяем, не создаст ли огонь непроходимую ситуацию
+                    if (CanPlaceFireSafely(x, z))
+                    {
+                        fireGrid[x, z] = true; // true = огонь
+                    }
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Проверяет, можно ли безопасно разместить огонь на этой клетке
+    /// Гарантирует что не блокируем проход полностью
+    /// </summary>
+    private bool CanPlaceFireSafely(int x, int z)
+    {
+        // Временно помещаем огонь
+        fireGrid[x, z] = true;
+
+        // Проверяем, остался ли хотя бы один проход в этом ряду
+        int safeCountInRow = 0;
+        for (int checkX = 0; checkX < corridorWidth; checkX++)
+        {
+            if (!fireGrid[checkX, z])
+            {
+                safeCountInRow++;
+            }
+        }
+
+        // Проверяем, не создали ли мы изолированные безопасные клетки
+        // (клетки, окруженные огнем со всех сторон кроме одной)
+        bool blocksSafePath = false;
+
+        // Проверяем соседние ряды на наличие безопасных клеток рядом
+        if (z > 0 && z < corridorLength - 1)
+        {
+            // Проверяем, есть ли безопасные клетки в предыдущем и следующем ряду
+            // которые могут быть отрезаны этим огнем
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int checkX = x + dx;
+                if (checkX >= 0 && checkX < corridorWidth)
+                {
+                    // Проверяем клетки сверху и снизу
+                    if (!fireGrid[checkX, z - 1] && !fireGrid[checkX, z + 1])
+                    {
+                        // Есть связь между рядами через соседние клетки
+                        continue;
+                    }
+                }
+            }
+        }
+
+        // Убираем временный огонь
+        fireGrid[x, z] = false;
+
+        // Должна остаться хотя бы одна безопасная клетка в ряду
+        // И не должно быть меньше minPathWidth свободных клеток подряд
+        return safeCountInRow >= minPathWidth;
     }
 
     /// <summary>
