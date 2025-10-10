@@ -3095,7 +3095,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4974627612093788673, guid: 490b7eec2794bf34b95b07504c69fe4e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.7500002
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5008206712442578314, guid: 490b7eec2794bf34b95b07504c69fe4e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3458,6 +3458,10 @@ PrefabInstance:
     - target: {fileID: 1654893816603190946, guid: c9c9a159d6e82da4da619f39b77402e9, type: 3}
       propertyPath: clearOnSpawn
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1654893816603190946, guid: c9c9a159d6e82da4da619f39b77402e9, type: 3}
+      propertyPath: turretOffset.x
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1654893816603190946, guid: c9c9a159d6e82da4da619f39b77402e9, type: 3}
       propertyPath: turretOffset.y
@@ -3829,7 +3833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3696856855208225737, guid: 22bbb9d0c72c93c41b8191f9f2209bae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3696856855208225737, guid: 22bbb9d0c72c93c41b8191f9f2209bae, type: 3}
       propertyPath: m_LocalPosition.z
